@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="o-v">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lead Master — Tus leads, en orden y solos</title>
-<meta name="description" content="Lead Master organiza tus leads, llena tu CRM, te recuerda qué hacer, agenda tus citas y te manda los números. Solo, sin que nadie actualice nada.">
-<meta property="og:title" content="Lead Master — Tus leads, en orden y solos">
-<meta property="og:description" content="Deja de llenar el CRM a mano. Lead Master organiza tus leads, te dice a quién llamar y te manda los números.">
+<title>Lead Master — Tienes leads. Lo que te falta es control.</title>
+<meta name="description" content="Lead Master registra solo todo lo que se habla con cada lead, te da los números en tiempo real, actualiza el CRM y le recuerda al asesor a quién llamar. Sin depender de que nadie llene nada.">
+<meta property="og:title" content="Lead Master — Tienes leads. Lo que te falta es control.">
+<meta property="og:description" content="Todo lo que pasa con cada lead, registrado solo. Números en tiempo real, CRM al día y recordatorios para tu equipo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=26">
-<link rel="stylesheet" href="/oferta.css?v=2">
+<link rel="stylesheet" href="/oferta.css?v=4">
 <script>
 (function(){
   try{
@@ -32,40 +32,44 @@
   </div>
   <nav class="chips" id="chips">
     <button data-go="0" class="chip is-active">Inicio</button>
-    <button data-go="1" class="chip">Hoy</button>
-    <button data-go="2" class="chip">Mientras tanto</button>
-    <button data-go="3" class="chip">Lo que pierdes</button>
-    <button data-go="4" class="chip">Lo hace solo</button>
-    <button data-go="5" class="chip">Tu día</button>
-    <button data-go="6" class="chip">Mejores leads</button>
-    <button data-go="7" class="chip">Tus números</button>
-    <button data-go="8" class="chip">El resultado</button>
-    <button data-go="9" class="chip">Arrancamos</button>
+    <button data-go="1" class="chip">Tu día a día</button>
+    <button data-go="2" class="chip">El fondo</button>
+    <button data-go="3" class="chip">La solución</button>
+    <button data-go="4" class="chip">Registra todo</button>
+    <button data-go="5" class="chip">Tus números</button>
+    <button data-go="6" class="chip">Lo hace solo</button>
+    <button data-go="7" class="chip">Recordatorios</button>
+    <button data-go="8" class="chip">Mejores leads</button>
+    <button data-go="9" class="chip">El resultado</button>
+    <button data-go="10" class="chip">Qué incluye</button>
+    <button data-go="11" class="chip">Próximos pasos</button>
+    <button data-go="12" class="chip">Arrancamos</button>
   </nav>
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
     <svg class="ti-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.9A8.6 8.6 0 0 1 9.1 3.8a8.6 8.6 0 1 0 11.1 11.1Z"/></svg>
     <svg class="ti-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.6v3M12 19.4v3M1.6 12h3M19.4 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
   </button>
   <div class="topbar-hint">
-    <kbd>←</kbd><kbd>→</kbd><span>o arrastra</span>
+    <span>Desliza</span><kbd>↓</kbd><span>o arrastra</span>
   </div>
 </header>
 <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
 
 <main class="canvas" id="canvas">
 
-  <!-- ============ 0 · PORTADA ============ -->
-  <section class="panel panel-cover" data-index="0">
+  <!-- ============ 0 · PORTADA: el problema ============ -->
+  <section class="panel panel-wide panel-cover" data-index="0">
     <div class="cover-grid">
       <div class="cover-left">
-        <span class="step-badge step-2">Para inmobiliarias y asesores</span>
+        <span class="step-badge step-2">Para inmobiliarias y equipos de venta</span>
+        <p class="o-kicker hand">Tu problema hoy es este:</p>
         <h1 class="cover-title o-cover-title">
           Tienes leads.<br>
           Lo que te falta<br>es <span class="hl hl-clay">control</span>.
         </h1>
         <p class="cover-lead">
-          Lead Master organiza tus leads, llena tu CRM, te recuerda qué hacer
-          y te manda los números. <strong>Solo.</strong>
+          Los leads llegan. Lo que pasa después —quién los llamó, qué se habló,
+          en qué va cada uno— <strong>nadie lo sabe con certeza.</strong>
         </p>
         <div class="mood">
           <p class="mood-label">Y hoy, con tus leads, estás…</p>
@@ -93,186 +97,172 @@
         <div class="note note-yellow"><span class="note-pin"></span>“El CRM siempre está abandonado. Desactualizado.”</div>
         <div class="note note-blue"><span class="note-pin"></span>“Se les olvida, se les pasa.”</div>
         <div class="note note-pink"><span class="note-pin"></span>“¿A quién le tengo que llamar?”</div>
-        <div class="note note-green"><span class="note-pin"></span>“Una lista tipo Excel por cada uno. Es como rústico.”</div>
-        <div class="note note-blue"><span class="note-pin"></span>“Pone ‘sí le marqué’… pero no tengo forma de comprobar.”</div>
-        <div class="note note-yellow"><span class="note-pin"></span>“Ser una niñera, prácticamente.”</div>
+        <div class="note note-green"><span class="note-pin"></span>“Pone ‘sí le marqué’… pero no tengo forma de comprobar.”</div>
+        <div class="note note-blue"><span class="note-pin"></span>“Ser una niñera, prácticamente.”</div>
+        <div class="note note-yellow"><span class="note-pin"></span>“De 40 conversaciones, nada más 10 están registradas.”</div>
         <div class="note note-pink note-wide"><span class="note-pin"></span>“Como el 80% de lo que nos llega se pierde en el no contacto.”</div>
       </div>
     </div>
+    <button class="o-scroll-cue" type="button" data-go="1"><span>Desliza</span><i aria-hidden="true"></i></button>
   </section>
 
-  <div class="connector"><svg viewBox="0 0 220 60" preserveAspectRatio="none"><path d="M2 30 C 70 30, 120 30, 195 30" /><path d="M182 20 L200 30 L182 40" class="head"/></svg><span class="connector-label">¿te suena?</span></div>
+  <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">¿te suena?</span></div>
 
-  <!-- ============ 1 · HOY ============ -->
+  <!-- ============ 1 · LOS DOLORES ============ -->
   <section class="panel panel-wide" data-index="1">
     <div class="panel-head">
-      <span class="step-badge step-badge-muted">Así estás hoy</span>
-      <h2 class="panel-title">Tienes un CRM o un Excel…<br><span class="hl hl-clay">y todo depende de que alguien lo llene.</span></h2>
+      <span class="step-badge step-badge-muted">Tu día a día</span>
+      <h2 class="panel-title">Todos los días<br><span class="hl hl-clay">te pasa lo mismo.</span></h2>
     </div>
 
-    <div class="o-today">
-      <!-- escena: el CRM se llena de leads y nadie lo actualiza -->
-      <div class="o-crm" aria-hidden="true">
-        <div class="o-crm-bar">
-          <i></i><i></i><i></i>
-          <span class="o-crm-name">Tu CRM</span>
-          <span class="o-crm-badge"><b data-counter="crm">12</b> sin actualizar</span>
-        </div>
-        <div class="o-incoming">
-          <span class="o-in in1">+1 lead · Meta</span>
-          <span class="o-in in2">+1 lead · WhatsApp</span>
-          <span class="o-in in3">+1 lead · Campaña</span>
-          <span class="o-in in4">+1 lead · Portal</span>
-        </div>
-        <div class="o-crm-head"><span>Lead</span><span>Etapa</span><span>Último contacto</span></div>
-        <div class="o-row r1"><span class="o-av">LG</span><span class="o-nm">Laura G.</span><span class="o-st">Nuevo</span><span class="o-ago">hace 6 días</span><span class="o-cold">se enfrió</span></div>
-        <div class="o-row r2"><span class="o-av">AR</span><span class="o-nm">Andrés R.</span><span class="o-st">¿?</span><span class="o-ago">—</span><span class="o-cold">nadie lo llamó</span></div>
-        <div class="o-row r3"><span class="o-av">PM</span><span class="o-nm">Paola M.</span><span class="o-st">¿Contactado?</span><span class="o-ago">hace 11 días</span><span class="o-cold">se enfrió</span></div>
-        <div class="o-row r4"><span class="o-av">JS</span><span class="o-nm">Jorge S.</span><span class="o-st">Nuevo</span><span class="o-ago">—</span><span class="o-cold">sin seguimiento</span></div>
-        <div class="o-row r5"><span class="o-av">CV</span><span class="o-nm">Camila V.</span><span class="o-st">¿Cita?</span><span class="o-ago">hace 15 días</span><span class="o-cold">se perdió</span></div>
-        <div class="o-typing"><span class="o-pen">✍️</span> actualizando a mano<span class="o-dots"><i>.</i><i>.</i><i>.</i></span></div>
-        <div class="note note-yellow o-excel"><span class="note-pin"></span>Viernes: llenar el Excel del reporte 😩</div>
-      </div>
+    <div class="o-hurt">
 
-      <div class="o-pains">
-        <article class="o-pain p1">
-          <span class="o-pain-ico">✍️</span>
-          <h3>Todo a mano</h3>
-          <p>“De forma manual y artesanal… se vuelve tedioso.”</p>
-        </article>
-        <article class="o-pain p2">
-          <span class="o-pain-ico">🫠</span>
-          <h3>Se les olvida</h3>
-          <p>“Aflojan, se distraen, se les olvida, se les pasa.”</p>
-        </article>
-        <article class="o-pain p3">
-          <span class="o-pain-ico">⏳</span>
-          <h3>Pierden tiempo</h3>
-          <p>“Cansado de meterme de forma manual para obtener un reporte.”</p>
-        </article>
-        <article class="o-pain p4">
-          <span class="o-pain-ico">🤷</span>
-          <h3>No saben a quién llamar</h3>
-          <p>“¿A quién le tengo que llamar?” ¿En qué va cada uno?</p>
-        </article>
-        <article class="o-pain p5">
-          <span class="o-pain-ico">🙈</span>
-          <h3>No puedes comprobar nada</h3>
-          <p>“De 40 conversaciones, nada más 10 están registradas. Ahí está la fuga.”</p>
-        </article>
-        <article class="o-pain p6">
-          <span class="o-pain-ico">🧸</span>
-          <h3>Andas de niñera</h3>
-          <p>“Hay que estar pidiendo acciones constantemente.”</p>
-        </article>
-      </div>
+      <!-- dolor 1: no sabes en qué etapa va cada cliente -->
+      <article class="o-hurt-row">
+        <div class="o-hurt-text">
+          <span class="o-hurt-n">1</span>
+          <h3>No sabes en qué etapa está cada cliente.</h3>
+          <p>¿Ya lo llamaron? ¿Tiene cita? ¿Sigue interesado? Para saberlo tienes que preguntarle a cada asesor… y esperar a que te conteste.</p>
+        </div>
+        <div class="o-hurt-visual">
+          <div class="o-crm o-stages" aria-hidden="true">
+            <div class="o-crm-bar">
+              <i></i><i></i><i></i>
+              <span class="o-crm-name">Tus leads de esta semana</span>
+              <span class="o-crm-badge"><b data-counter="crm">12</b> sin saber en qué van</span>
+            </div>
+            <div class="o-incoming">
+              <span class="o-in in1">+1 lead · Meta</span>
+              <span class="o-in in2">+1 lead · WhatsApp</span>
+              <span class="o-in in3">+1 lead · Campaña</span>
+              <span class="o-in in4">+1 lead · Portal</span>
+            </div>
+            <div class="o-crm-head"><span>Lead</span><span>Etapa</span><span>Último contacto</span></div>
+            <div class="o-row r1"><span class="o-av">LG</span><span class="o-nm">Laura G.</span><span class="o-st">¿?</span><span class="o-ago">¿?</span><span class="o-cold">¿la llamaron?</span></div>
+            <div class="o-row r2"><span class="o-av">AR</span><span class="o-nm">Andrés R.</span><span class="o-st">¿?</span><span class="o-ago">¿?</span><span class="o-cold">¿tiene cita?</span></div>
+            <div class="o-row r3"><span class="o-av">PM</span><span class="o-nm">Paola M.</span><span class="o-st">¿?</span><span class="o-ago">¿?</span><span class="o-cold">¿sigue interesada?</span></div>
+            <div class="o-row r4"><span class="o-av">JS</span><span class="o-nm">Jorge S.</span><span class="o-st">¿?</span><span class="o-ago">¿?</span><span class="o-cold">¿quién lo tiene?</span></div>
+            <div class="o-row r5"><span class="o-av">CV</span><span class="o-nm">Camila V.</span><span class="o-st">¿?</span><span class="o-ago">¿?</span><span class="o-cold">¿se perdió?</span></div>
+            <div class="o-typing">🤷 Para saberlo, hay que preguntarle a cada asesor<span class="o-dots"><i>.</i><i>.</i><i>.</i></span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- dolor 2: que llenen o reporten es una pelea -->
+      <article class="o-hurt-row o-hurt-flip">
+        <div class="o-hurt-text">
+          <span class="o-hurt-n">2</span>
+          <h3>Que llenen la información o te den un reporte es una pelea.</h3>
+          <p>Tienes que perseguir a tu equipo para que te diga cómo va cada lead. Y lo que te reportan es lo que se acuerdan, no lo que de verdad pasó.</p>
+          <p class="o-said">“Hay que estar pidiendo acciones constantemente.” <span>— dueño de inmobiliaria</span></p>
+        </div>
+        <div class="o-hurt-visual">
+          <div class="o-chat" aria-hidden="true">
+            <div class="o-chat-top">
+              <span class="o-chat-av">👥</span>
+              <div><b>Equipo de ventas</b><small>Carlos, María, Andrés, Paola</small></div>
+            </div>
+            <div class="o-chat-body">
+              <span class="o-sep c1">Lunes</span>
+              <div class="o-bub o-me c1">Equipo, ¿me actualizan cómo van los leads de la semana? 🙏<i>9:02 ✓✓</i></div>
+              <span class="o-sep c2">Miércoles</span>
+              <div class="o-bub o-me c2">¿Me mandan el reporte, porfa?<i>8:47 ✓✓</i></div>
+              <div class="o-bub o-them c3"><b>Carlos</b>Ya casi, jefe<i>6:15 p. m.</i></div>
+              <span class="o-sep c4">Viernes</span>
+              <div class="o-bub o-me c4">Andrés, ¿llamaste a los de la campaña?<i>10:30 ✓✓</i></div>
+              <div class="o-bub o-them c5"><b>Andrés</b>Sí, ya les marqué a todos 👍<i>4:58 p. m.</i></div>
+            </div>
+            <span class="o-chat-note hand c6">¿Y cómo lo compruebas?</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- dolor 3: marketing vs. ventas -->
+      <article class="o-hurt-row">
+        <div class="o-hurt-text">
+          <span class="o-hurt-n">3</span>
+          <h3>No sabes si tus campañas de verdad funcionan.</h3>
+          <p>Marketing y ventas se echan la culpa todo el tiempo. Y tú, en la mitad, sin saber a quién creerle.</p>
+        </div>
+        <div class="o-hurt-visual">
+          <div class="o-vs" aria-hidden="true">
+            <div class="o-vs-side o-vs-mkt">
+              <span class="o-vs-who">📣 Marketing</span>
+              <p>“Los leads son buenos. Ventas no los contacta.”</p>
+            </div>
+            <span class="o-vs-mid">VS</span>
+            <div class="o-vs-side o-vs-ven">
+              <span class="o-vs-who">💼 Ventas</span>
+              <p>“Marketing me manda leads que no sirven para nada.”</p>
+            </div>
+            <div class="o-vs-you">
+              <span class="o-vs-q">🤷</span>
+              <div><b>¿Quién tiene la razón?</b><small>Todo pasó en el WhatsApp de cada vendedor:</small></div>
+            </div>
+            <div class="o-wa-row">
+              <div class="o-wa"><span>🔒</span>WhatsApp<b>de Carlos</b></div>
+              <div class="o-wa"><span>🔒</span>WhatsApp<b>de María</b></div>
+              <div class="o-wa"><span>🔒</span>WhatsApp<b>de Andrés</b></div>
+              <div class="o-wa"><span>🔒</span>WhatsApp<b>de Paola</b></div>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
 
     <div class="verdict">
       <span class="verdict-icon">!</span>
-      <p>Pagas una plataforma que <strong>solo sabe lo que alguien le escribió</strong>. Y casi nadie le escribe.</p>
+      <p>No tienes forma de comprobar nada, porque <strong>todo lo que pasa con cada lead se queda en el WhatsApp de cada vendedor.</strong></p>
     </div>
   </section>
 
-  <div class="connector"><svg viewBox="0 0 220 60" preserveAspectRatio="none"><path d="M2 30 C 70 30, 120 30, 195 30" /><path d="M182 20 L200 30 L182 40" class="head"/></svg><span class="connector-label">y mientras tanto…</span></div>
+  <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">¿y si compras un sistema?</span></div>
 
-  <!-- ============ 2 · MIENTRAS TANTO (repartir a mano) ============ -->
+  <!-- ============ 2 · EL FONDO: cementerio de datos ============ -->
   <section class="panel panel-wide" data-index="2">
-    <div class="panel-head">
-      <span class="step-badge step-2">Mientras tanto</span>
-      <h2 class="panel-title">Mientras repartes el lead a mano,<br><span class="hl hl-clay">otra inmobiliaria ya le contestó.</span></h2>
-    </div>
-
-    <div class="o-race" id="race">
-      <div class="o-newlead" data-at="0"><span class="bell">🔔</span><div><b>Nuevo lead: Laura G.</b><small>Llegó de Meta · busca apto de 3 habitaciones</small></div></div>
-
-      <div class="o-lane o-lane-you">
-        <div class="o-lane-head"><span class="o-lane-ico">⏳</span><div><b>Tu inmobiliaria</b><small>repartiendo a mano</small></div></div>
-        <div class="o-track">
-          <div class="o-step" data-at="400"><i>9:02 a. m.</i>Llega el lead</div>
-          <div class="o-step" data-at="2200"><i>9:45 a. m.</i>Lo anotas en el Excel</div>
-          <div class="o-step" data-at="4000"><i>10:30 a. m.</i>Decides a qué asesor</div>
-          <div class="o-step" data-at="5800"><i>11:50 a. m.</i>El asesor por fin lo ve</div>
-          <div class="o-step o-step-bad" data-at="7600"><i>12:20 p. m.</i>“Ya me atendieron, gracias.”</div>
-        </div>
+    <div class="o-grave-grid">
+      <div class="o-grave-text">
+        <span class="step-badge step-2">El fondo del problema</span>
+        <h2 class="panel-title">Un CRM solo sirve<br>si el asesor lo llena.</h2>
+        <p class="o-grave-big">Si no lo llena, termina siendo un <span class="hl hl-clay">cementerio de datos.</span></p>
+        <ul class="o-grave-points">
+          <li>Es lo que les pasa a casi todas las inmobiliarias: <strong>todo depende del asesor.</strong></li>
+          <li>Todo sistema que te quieren vender necesita que el asesor lo actualice, lo llene y lo mantenga al día.</li>
+          <li>Y si no lo hace, <strong>ahí se van los miles de dólares que pagaste.</strong></li>
+        </ul>
       </div>
 
-      <span class="o-stamp" aria-hidden="true">Venta perdida</span>
-
-      <div class="o-lane o-lane-them">
-        <div class="o-lane-head"><span class="o-lane-ico">⚡</span><div><b>Otra inmobiliaria</b><small>le contestó primero</small></div></div>
-        <div class="o-track">
-          <div class="o-step" data-at="400"><i>9:02 a. m.</i>Llega el lead</div>
-          <div class="o-step" data-at="900"><i>9:04 a. m.</i>Le contestan</div>
-          <div class="o-step" data-at="1500"><i>9:40 a. m.</i>Cita agendada</div>
-          <div class="o-step" data-at="2300"><i>Sábado</i>Visita el proyecto</div>
-          <div class="o-step o-step-good" data-at="3300"><i>Al mes</i>Compra con ellos 🏠</div>
+      <div class="o-graveyard" aria-hidden="true">
+        <p class="o-rip-label hand">Aquí descansan los leads que nadie actualizó</p>
+        <div class="o-tombs">
+          <div class="o-tomb tb1"><b>Laura G.</b><small>Etapa: Nuevo<br>desde agosto</small></div>
+          <div class="o-tomb tb2"><b>Andrés R.</b><small>Sin una sola nota</small></div>
+          <div class="o-tomb tb3"><b>Paola M.</b><small>Último dato:<br>hace 47 días</small></div>
+          <div class="o-tomb tb4"><b>Jorge S.</b><small>¿Contactado?</small></div>
+          <div class="o-tomb tb5"><b>Camila V.</b><small>Nadie sabe</small></div>
+        </div>
+        <div class="o-grass"></div>
+        <div class="o-money">
+          <span class="o-bill b1">💸</span><span class="o-bill b2">💸</span><span class="o-bill b3">💸</span>
+          <small>lo que pagaste por el sistema</small>
         </div>
       </div>
     </div>
 
     <div class="verdict verdict-soft">
       <span class="verdict-icon">⚡</span>
-      <p>El que contesta primero, vende. Con Lead Master cada lead le llega a su asesor <strong>en minutos, sin que nadie lo reparta</strong>, y el sistema le recuerda llamarlo.</p>
+      <p>Lead Master <strong>no depende de que el asesor llene nada.</strong> Lo hace automático.</p>
     </div>
   </section>
 
-  <div class="connector"><svg viewBox="0 0 220 60" preserveAspectRatio="none"><path d="M2 30 C 70 30, 120 30, 195 30" /><path d="M182 20 L200 30 L182 40" class="head"/></svg><span class="connector-label">y eso cuesta</span></div>
+  <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">la solución</span></div>
 
-  <!-- ============ 2 · LO QUE PIERDES ============ -->
+  <!-- ============ 3 · LA SOLUCIÓN: lo conecta todo ============ -->
   <section class="panel panel-wide" data-index="3">
     <div class="panel-head">
-      <span class="step-badge step-2">Lo que estás perdiendo</span>
-      <h2 class="panel-title">Cada lead que se enfría<br><span class="hl hl-clay">ya lo pagaste.</span></h2>
-      <p class="panel-lead">Pon los números de tu inmobiliaria.</p>
-    </div>
-
-    <div class="o-leak">
-      <div class="o-leak-controls">
-        <label class="o-range">
-          <span class="o-range-q">Leads que te llegan al mes</span>
-          <span class="o-range-val"><b data-out="leads">200</b></span>
-          <input type="range" id="rLeads" min="20" max="1500" step="10" value="200" aria-label="Leads que te llegan al mes">
-        </label>
-        <label class="o-range">
-          <span class="o-range-q">De cada 10, ¿a cuántos les haces seguimiento completo?</span>
-          <span class="o-range-val"><b data-out="worked">4</b> de 10</span>
-          <input type="range" id="rWorked" min="0" max="10" step="1" value="4" aria-label="De cada 10 leads, a cuántos les haces seguimiento completo">
-        </label>
-        <div class="o-legend">
-          <span><i class="lg-ok"></i>Trabajado</span>
-          <span><i class="lg-lost"></i>Pagado y sin seguimiento</span>
-        </div>
-      </div>
-
-      <div class="o-dots-grid" id="dotsGrid" aria-hidden="true"></div>
-
-      <div class="o-leak-out">
-        <p class="o-big"><b data-out="lostMonth">120</b></p>
-        <p class="o-big-sub">leads al mes que <strong>pagaste</strong> y nadie trabajó</p>
-        <div class="o-year">
-          <span><b data-out="lostYear">1.440</b> al año</span>
-        </div>
-        <p class="o-sales">
-          Si solo <strong>1 de cada 50</strong> hubiera comprado:<br>
-          <b class="o-sales-n" data-out="sales">29</b> ventas al año que se fueron.
-        </p>
-      </div>
-    </div>
-
-    <div class="o-leak-foot">
-      <p class="o-said">“O se enfría y se olvida.” <span>— dueño de inmobiliaria, 8 asesores</span></p>
-      <p class="o-hand-note hand">Ahí está la fuga. Y hoy no sabes <u>cuáles</u> son.</p>
-    </div>
-  </section>
-
-  <div class="connector"><svg viewBox="0 0 220 60" preserveAspectRatio="none"><path d="M2 30 C 70 30, 120 30, 195 30" /><path d="M182 20 L200 30 L182 40" class="head"/></svg><span class="connector-label">la solución</span></div>
-
-  <!-- ============ 3 · LO HACE SOLO ============ -->
-  <section class="panel panel-wide" data-index="4">
-    <div class="panel-head">
-      <span class="step-badge step-1">La solución</span>
+      <span class="step-badge step-1">Así lo soluciona Lead Master</span>
       <h2 class="panel-title">Lead Master hace solo<br><span class="hl hl-amber">lo que hoy haces a mano.</span></h2>
+      <p class="panel-lead">Conecta todo lo que te trae leads y lo organiza solo. Tu equipo se dedica a lo único que vende: hablar con los clientes.</p>
     </div>
 
     <div class="o-flow">
@@ -319,59 +309,205 @@
       </svg></div>
 
       <ul class="o-out">
-        <li class="o-out-item o1"><span class="o-ico">🗂️</span><div><strong>Organiza y reparte cada lead</strong><small>Le llega a su asesor en minutos, sin repartir a mano.</small></div></li>
-        <li class="o-out-item o2"><span class="o-ico">📍</span><div><strong>Te dice en qué etapa va</strong><small>Y lo mueve de etapa sin que nadie lo toque.</small></div></li>
-        <li class="o-out-item o3"><span class="o-ico">📝</span><div><strong>Llena el CRM solo</strong><small>Lee chats y llamadas y deja todo escrito.</small></div></li>
-        <li class="o-out-item o4"><span class="o-ico">🔔</span><div><strong>Te recuerda qué hacer</strong><small>A quién llamar hoy y a quién darle seguimiento.</small></div></li>
-        <li class="o-out-item o5"><span class="o-ico">📅</span><div><strong>Agenda y te recuerda las citas</strong><small>Para que ninguna se te pase.</small></div></li>
-        <li class="o-out-item o6"><span class="o-ico">📊</span><div><strong>Te manda los números</strong><small>Reportes semanales y mensuales, sin pedirlos.</small></div></li>
+        <li class="o-out-item o1"><span class="o-ico">🎙️</span><div><strong>Registra todo lo que se habla</strong><small>Chats, llamadas y citas, sin que nadie escriba.</small></div></li>
+        <li class="o-out-item o2"><span class="o-ico">📊</span><div><strong>Te da los números en tiempo real</strong><small>Cuántos llegaron, contestaron, calificaron y agendaron.</small></div></li>
+        <li class="o-out-item o3"><span class="o-ico">📍</span><div><strong>Actualiza el CRM solo</strong><small>Notas, tareas, etiquetas y etapa del pipeline.</small></div></li>
+        <li class="o-out-item o4"><span class="o-ico">🔔</span><div><strong>Le recuerda al asesor qué hacer</strong><small>A quién llamar hoy y por qué.</small></div></li>
+        <li class="o-out-item o5"><span class="o-ico">📩</span><div><strong>Te manda los reportes</strong><small>Semanales y mensuales, sin pedirlos.</small></div></li>
+        <li class="o-out-item o6"><span class="o-ico">🔁</span><div><strong>Le cuenta a Meta quién compró</strong><small>Para que te traiga mejores leads.</small></div></li>
       </ul>
     </div>
+  </section>
 
-    <div class="auto-demo o-auto">
-      <div class="auto-demo-top">
-        <span class="auto-badge"><span class="auto-dot"></span>Pasa solo</span>
-        <p class="auto-demo-text">Tu asesor habla con el cliente. Lead Master <strong>mueve la etapa, guarda la nota, agenda la cita y te recuerda el siguiente paso.</strong></p>
-      </div>
-      <div class="pipeline">
-        <div class="stage st1"><span>Nuevo</span></div>
-        <div class="stage st2"><span>Contactado</span></div>
-        <div class="stage st3"><span>Cita agendada</span></div>
-        <div class="stage st4"><span>Vendido</span></div>
-        <div class="lead-card">
-          <div class="lead-top">
-            <span class="lead-avatar">LG</span>
-            <span class="lead-name">Laura G.</span>
-          </div>
-          <div class="lead-note">
-            <span class="ln ln1">Llegó de Meta · apto 3 habitaciones</span>
-            <span class="ln ln2">Zona norte · hasta $450M</span>
-            <span class="ln ln3">Visita jueves 4:00 p. m.</span>
-            <span class="ln ln4">Compró el apto 302</span>
-          </div>
+  <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">uno por uno</span></div>
+
+  <!-- ============ 4 · REGISTRA TODO ============ -->
+  <section class="panel panel-wide" data-index="4">
+    <div class="panel-head">
+      <span class="step-badge step-1">1 · Registra todo</span>
+      <h2 class="panel-title">Todo lo que se habla con cada lead<br><span class="hl hl-amber">queda registrado. Solo.</span></h2>
+      <p class="panel-lead">Chats, llamadas, citas virtuales y citas presenciales. El asesor no tiene que escribir nada.</p>
+    </div>
+
+    <div class="o-rec">
+      <div class="o-file" aria-hidden="true">
+        <div class="o-file-top">
+          <span class="o-av o-av-l">LG</span>
+          <div><b>Laura G.</b><small>Llegó de Meta · campaña «Apto zona norte»</small></div>
+          <span class="o-file-stage">Cita agendada</span>
         </div>
+        <ol class="o-tl">
+          <li class="o-tl-item tl1">
+            <span class="o-tl-ico">💬</span>
+            <div><i>WhatsApp · lunes 9:04 a. m.</i><p>Busca apto de 3 habitaciones en zona norte. Presupuesto hasta $450M.</p></div>
+            <em class="o-tl-ok">Registrado ✓</em>
+          </li>
+          <li class="o-tl-item tl2">
+            <span class="o-tl-ico">📞</span>
+            <div><i>Llamada · 6 min · lunes 11:20 a. m.</i><p>Quiere visitar el sábado. Le preocupa la cuota inicial.</p></div>
+            <em class="o-tl-ok">Registrado ✓</em>
+          </li>
+          <li class="o-tl-item tl3">
+            <span class="o-tl-ico">🎥</span>
+            <div><i>Cita virtual · miércoles 4:00 p. m.</i><p>Vio el proyecto por videollamada con su esposo.</p></div>
+            <em class="o-tl-ok">Registrado ✓</em>
+          </li>
+          <li class="o-tl-item tl4">
+            <span class="o-tl-ico">🏠</span>
+            <div><i>Cita presencial · sábado 10:00 a. m.</i><p>Visitó el apto 302. Pidió el plan de pagos.</p></div>
+            <em class="o-tl-ok">Registrado ✓</em>
+          </li>
+        </ol>
       </div>
-      <div class="auto-events">
-        <span class="ev ev0">📍 Etapa actualizada</span>
-        <span class="ev ev1">📝 Nota guardada</span>
-        <span class="ev ev2">📅 Cita agendada</span>
-        <span class="ev ev3"><span class="bell">🔔</span> Recordatorio enviado</span>
+
+      <div class="o-channels">
+        <div class="o-ch"><span>💬</span><div><b>Chats de WhatsApp</b><small>Lee cada conversación y deja lo importante escrito.</small></div></div>
+        <div class="o-ch"><span>📞</span><div><b>Llamadas</b><small>Las transcribe y las resume.</small></div></div>
+        <div class="o-ch"><span>🎥</span><div><b>Citas virtuales</b><small>Si haces videollamadas, también quedan resumidas.</small></div></div>
+        <div class="o-ch"><span>🏠</span><div><b>Citas presenciales</b><small>Quién vino, quién no y qué sigue.</small></div></div>
+        <p class="o-hand-note hand">Ya nada se queda en el celular de nadie.</p>
       </div>
     </div>
   </section>
 
-  <div class="connector"><svg viewBox="0 0 220 60" preserveAspectRatio="none"><path d="M2 30 C 70 30, 120 30, 195 30" /><path d="M182 20 L200 30 L182 40" class="head"/></svg><span class="connector-label">tu día a día</span></div>
+  <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">y con eso…</span></div>
 
-  <!-- ============ 4 · TU DÍA ============ -->
+  <!-- ============ 5 · TUS NÚMEROS ============ -->
   <section class="panel panel-wide" data-index="5">
     <div class="panel-head">
-      <span class="step-badge step-3">Tu día a día</span>
-      <h2 class="panel-title">Tú y tu equipo<br><span class="hl hl-olive">solo se dedican a vender.</span></h2>
+      <span class="step-badge step-1">2 · Tus números</span>
+      <h2 class="panel-title">Sabes en tiempo real<br><span class="hl hl-amber">qué pasó con cada lead.</span></h2>
+    </div>
+
+    <div class="o-dash">
+      <div class="o-dash-top">
+        <span class="o-live"><span class="auto-dot"></span>En vivo</span>
+        <span class="o-dash-range">Esta semana</span>
+        <span class="o-ex">(Ejemplo)</span>
+      </div>
+      <div class="o-tiles">
+        <div class="o-tile o-tile-main"><small>Leads que llegaron</small><b data-count="148">148</b></div>
+        <div class="o-tile o-good"><small>Contestaron</small><b data-count="112">112</b></div>
+        <div class="o-tile o-meh"><small>No contestaron</small><b data-count="24">24</b></div>
+        <div class="o-tile o-bad"><small>No eran contactables</small><b data-count="12">12</b></div>
+        <div class="o-tile o-good"><small>Calificaban</small><b data-count="81">81</b></div>
+        <div class="o-tile o-bad"><small>No calificaban</small><b data-count="31">31</b></div>
+        <div class="o-tile o-tile-amber"><small>Citas agendadas</small><b data-count="23">23</b></div>
+        <div class="o-tile"><small>Tareas creadas</small><b data-count="57">57</b></div>
+        <div class="o-tile"><small>Etiquetas puestas</small><b data-count="310">310</b></div>
+      </div>
+    </div>
+
+    <p class="o-truth-title">Y por fin sabes <span class="hl hl-clay">quién tiene la razón</span>: marketing o ventas.</p>
+
+    <div class="o-numbers">
+      <div class="o-team-card">
+        <p class="mini-label">Campaña por campaña</p>
+        <table class="o-team">
+          <thead><tr><th>Campaña</th><th>Leads</th><th>Califican</th><th>Citas</th></tr></thead>
+          <tbody>
+            <tr><td>Apto zona norte</td><td>62</td><td>71%</td><td>14</td></tr>
+            <tr><td>Casas campestres</td><td>38</td><td>58%</td><td>8</td></tr>
+            <tr class="o-warn"><td>Lotes de inversión</td><td>48</td><td><b>19%</b> ⚠️</td><td><b>1</b> ⚠️</td></tr>
+          </tbody>
+        </table>
+        <p class="o-team-foot">«Lotes de inversión» trae leads que no califican. <strong>Eso lo arregla marketing.</strong></p>
+      </div>
+
+      <div class="o-team-card">
+        <p class="mini-label">Asesor por asesor</p>
+        <table class="o-team">
+          <thead><tr><th>Asesor</th><th>Leads</th><th>Contactó</th><th>Responde en</th><th>Citas</th></tr></thead>
+          <tbody>
+            <tr><td><span class="o-av o-av-s">M</span>María</td><td>52</td><td>50</td><td>4 min</td><td>14</td></tr>
+            <tr><td><span class="o-av o-av-s">C</span>Carlos</td><td>48</td><td>41</td><td>12 min</td><td>11</td></tr>
+            <tr class="o-warn"><td><span class="o-av o-av-s">A</span>Andrés</td><td>50</td><td><b>21</b> ⚠️</td><td><b>3 h</b> ⚠️</td><td>4</td></tr>
+          </tbody>
+        </table>
+        <p class="o-team-foot">Andrés no contactó a 29 de sus leads. <strong>Eso lo arregla ventas.</strong></p>
+      </div>
+    </div>
+
+    <div class="o-why">
+      <div class="o-why-item"><span>🔎</span>Ves dónde se cae la venta</div>
+      <div class="o-why-item"><span>🧑‍💼</span>Ves qué asesor necesita ayuda</div>
+      <div class="o-why-item"><span>📣</span>Ves qué campaña sí vende</div>
+      <div class="o-why-arrow" aria-hidden="true">→</div>
+      <div class="o-why-result">
+        <div class="o-mini-bars" aria-hidden="true"><i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:55%"></i><i style="--h:72%"></i><i style="--h:100%"></i></div>
+        <strong>Arreglas eso…<br>y vendes más.</strong>
+      </div>
+    </div>
+  </section>
+
+  <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">sin que nadie toque nada</span></div>
+
+  <!-- ============ 6 · LO HACE SOLO ============ -->
+  <section class="panel panel-wide" data-index="6">
+    <div class="panel-head">
+      <span class="step-badge step-1">3 · Lo hace solo</span>
+      <h2 class="panel-title">Notas, tareas y etapas se crean solas.<br><span class="hl hl-amber">Tu asesor solo llama.</span></h2>
+      <p class="panel-lead">Después de cada conversación, Lead Master escribe la nota, crea la tarea, pone las etiquetas y mueve al lead en el pipeline. El asesor no tiene que hacer nada más.</p>
+    </div>
+
+    <div class="o-solo">
+      <div class="o-todo">
+        <p class="mini-label">Lo que tenía que hacer el asesor después de cada llamada</p>
+        <ul class="o-todo-list">
+          <li class="o-todo-keep"><span class="o-box">✓</span><span class="o-todo-t">Llamar y hablar con el lead</span><em class="hand">esto sí: es lo que vende</em></li>
+          <li class="td1"><span class="o-box"></span><span class="o-todo-t">Escribir la nota de lo que habló</span><em>lo hace Lead Master</em></li>
+          <li class="td2"><span class="o-box"></span><span class="o-todo-t">Crear la tarea del siguiente paso</span><em>lo hace Lead Master</em></li>
+          <li class="td3"><span class="o-box"></span><span class="o-todo-t">Mover al lead de etapa</span><em>lo hace Lead Master</em></li>
+          <li class="td4"><span class="o-box"></span><span class="o-todo-t">Ponerle etiquetas</span><em>lo hace Lead Master</em></li>
+          <li class="td5"><span class="o-box"></span><span class="o-todo-t">Llenar el reporte del día</span><em>lo hace Lead Master</em></li>
+        </ul>
+      </div>
+
+      <div class="auto-demo o-auto">
+        <div class="auto-demo-top">
+          <span class="auto-badge"><span class="auto-dot"></span>Pasa solo</span>
+          <p class="auto-demo-text">Tu asesor habla con el cliente. Lead Master <strong>mueve la etapa, guarda la nota, crea la tarea y pone las etiquetas.</strong></p>
+        </div>
+        <div class="pipeline">
+          <div class="stage st1"><span>Nuevo</span></div>
+          <div class="stage st2"><span>Contactado</span></div>
+          <div class="stage st3"><span>Cita</span></div>
+          <div class="stage st4"><span>Vendido</span></div>
+          <div class="lead-card">
+            <div class="lead-top">
+              <span class="lead-avatar">LG</span>
+              <span class="lead-name">Laura G.</span>
+            </div>
+            <div class="lead-note">
+              <span class="ln ln1">Llegó de Meta</span>
+              <span class="ln ln2">Apto 3 hab. · $450M</span>
+              <span class="ln ln3">Visita sábado 10 a. m.</span>
+              <span class="ln ln4">Compró el 302</span>
+            </div>
+          </div>
+        </div>
+        <div class="auto-events">
+          <span class="ev ev0">📍 Etapa al día</span>
+          <span class="ev ev1">📝 Nota guardada</span>
+          <span class="ev ev2">✅ Tarea creada</span>
+          <span class="ev ev3">🏷️ Etiquetas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">y no se le pasa nada</span></div>
+
+  <!-- ============ 7 · RECORDATORIOS ============ -->
+  <section class="panel panel-wide" data-index="7">
+    <div class="panel-head">
+      <span class="step-badge step-3">4 · Nadie depende de la memoria</span>
+      <h2 class="panel-title">Cada día, tu asesor sabe<br><span class="hl hl-olive">a quién llamar y por qué.</span></h2>
     </div>
 
     <div class="o-role" role="tablist" aria-label="Ver como">
-      <button class="o-role-btn is-on" role="tab" aria-selected="true" data-role="asesor">🙋 Soy asesor</button>
-      <button class="o-role-btn" role="tab" aria-selected="false" data-role="dueno">🏢 Tengo un equipo</button>
+      <button class="o-role-btn is-on" role="tab" aria-selected="true" data-role="asesor">🙋 Para el asesor</button>
+      <button class="o-role-btn" role="tab" aria-selected="false" data-role="dueno">🏢 Para el dueño</button>
       <span class="o-role-pill" aria-hidden="true"></span>
     </div>
 
@@ -382,14 +518,14 @@
         <div class="o-phone-date">Lunes</div>
 
         <div class="o-notifs o-notifs-asesor">
-          <div class="o-notif n1"><span class="o-n-ico">☀️</span><div><b>Buenos días, Carlos</b><small>Hoy: 3 leads nuevos · 5 seguimientos · 1 cita</small></div></div>
-          <div class="o-notif n2"><span class="o-n-ico">📞</span><div><b>Llama a Laura G.</b><small>Preguntó por un apto de 3 habitaciones. Lleva 2 días sin respuesta.</small></div></div>
-          <div class="o-notif n3"><span class="o-n-ico">📅</span><div><b>Cita mañana · 10:00 a. m.</b><small>Andrés R. · visita al proyecto. Ya le llegó el recordatorio.</small></div></div>
-          <div class="o-notif n4"><span class="o-n-ico">🔥</span><div><b>Paola M. volvió a escribir</b><small>Quiere visitar este fin de semana.</small></div></div>
+          <div class="o-notif n1"><span class="o-n-ico">☀️</span><div><b>Buenos días, Carlos</b><small>Hoy: 6 llamadas pendientes · 1 cita</small></div></div>
+          <div class="o-notif n2"><span class="o-n-ico">📞</span><div><b>Hoy llama a Laura G.</b><small>Hace 8 días te pidió que la llamaras hoy.</small></div></div>
+          <div class="o-notif n3"><span class="o-n-ico">🗓️</span><div><b>Andrés R.: ya pasó el mes</b><small>Te dijo que lo contactaras en un mes. Es hoy.</small></div></div>
+          <div class="o-notif n4"><span class="o-n-ico">🔁</span><div><b>A Paola M. le faltan intentos</b><small>Solo la has llamado 1 vez. Vuelve a intentar hoy.</small></div></div>
         </div>
 
         <div class="o-notifs o-notifs-dueno">
-          <div class="o-notif n1"><span class="o-n-ico">📊</span><div><b>Tu semana</b><small>148 leads · 121 contactados · 23 citas · 4 ventas</small></div></div>
+          <div class="o-notif n1"><span class="o-n-ico">📊</span><div><b>Tu semana</b><small>148 leads · 112 contestaron · 23 citas</small></div></div>
           <div class="o-notif n2"><span class="o-n-ico">⚠️</span><div><b>Andrés: 9 leads sin seguimiento</b><small>Llevan 4 días sin contacto.</small></div></div>
           <div class="o-notif n3"><span class="o-n-ico">🏆</span><div><b>María: 6 citas esta semana</b><small>La que más agenda del equipo.</small></div></div>
           <div class="o-notif n4"><span class="o-n-ico">📩</span><div><b>Llegó tu reporte del mes</b><small>Qué entró, qué se trabajó y qué se perdió.</small></div></div>
@@ -397,11 +533,11 @@
       </div>
 
       <div class="o-day-side">
-        <ul class="check-list o-list o-list-asesor">
-          <li><span class="tick"></span><div><strong>Sabes a quién llamar hoy</strong><br>Y por qué. Sin revisar lead por lead.</div></li>
-          <li><span class="tick"></span><div><strong>Tus citas se agendan y se recuerdan solas</strong><br>Ninguna se te pasa.</div></li>
-          <li><span class="tick"></span><div><strong>El CRM se llena con lo que hablas</strong><br>Cero formularios, cero Excel.</div></li>
-          <li><span class="tick"></span><div><strong>Ves tus propios números</strong><br>Cuántos trabajaste, cuántas citas, cuántas ventas.</div></li>
+        <ul class="o-remind o-list o-list-asesor">
+          <li><span class="o-rm-if">Un lead te pidió que lo llamaras en 8 días</span><span class="o-rm-then">El día 8, el sistema te dice: <strong>hoy llámalo.</strong></span></li>
+          <li><span class="o-rm-if">Otro te dijo que lo contactaras en un mes</span><span class="o-rm-then">Ese día, <strong>el sistema te lo recuerda.</strong></span></li>
+          <li><span class="o-rm-if">A un lead no le has hecho los intentos necesarios</span><span class="o-rm-then"><strong>Te avisa</strong> antes de que se enfríe.</span></li>
+          <li><span class="o-rm-if">Tienes una cita mañana</span><span class="o-rm-then"><strong>Te la recuerda</strong> para que no se te pase.</span></li>
         </ul>
         <ul class="check-list o-list o-list-dueno">
           <li><span class="tick tick-clay"></span><div><strong>Sabes en qué va cada lead</strong><br>Sin preguntarle a nadie.</div></li>
@@ -409,15 +545,20 @@
           <li><span class="tick tick-clay"></span><div><strong>Reportes semanales y mensuales</strong><br>Te llegan solos. No los arma nadie.</div></li>
           <li><span class="tick tick-clay"></span><div><strong>Sin perseguir a tu equipo</strong><br>Los números ya están ahí.</div></li>
         </ul>
-        <p class="o-scale hand">Igual sirve si eres tú solo<br>o si tienes 20 asesores.</p>
+        <p class="o-scale hand">Se acabó el «se me olvidó».<br>Nadie depende de la memoria.</p>
       </div>
+    </div>
+
+    <div class="o-burden">
+      <p class="o-burden-a">Para casi todos los asesores, el CRM es <span class="o-burden-hl">una carga</span>, no algo que los ayude a vender más.</p>
+      <p class="o-burden-b">Con Lead Master, <strong>todo el trabajo manual que no le gusta al asesor lo hace el sistema.</strong> Él solo se dedica a vender.</p>
     </div>
   </section>
 
-  <div class="connector"><svg viewBox="0 0 220 60" preserveAspectRatio="none"><path d="M2 30 C 70 30, 120 30, 195 30" /><path d="M182 20 L200 30 L182 40" class="head"/></svg><span class="connector-label">y además…</span></div>
+  <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">y además…</span></div>
 
-  <!-- ============ 5 · META APRENDE ============ -->
-  <section class="panel panel-wide" data-index="6">
+  <!-- ============ 8 · META APRENDE ============ -->
+  <section class="panel panel-wide" data-index="8">
     <div class="panel-head">
       <span class="step-badge step-1">Mejores leads, más baratos</span>
       <h2 class="panel-title">Tus anuncios aprenden<br><span class="hl hl-amber">de tus ventas reales.</span></h2>
@@ -465,77 +606,25 @@
     </div>
   </section>
 
-  <div class="connector"><svg viewBox="0 0 220 60" preserveAspectRatio="none"><path d="M2 30 C 70 30, 120 30, 195 30" /><path d="M182 20 L200 30 L182 40" class="head"/></svg><span class="connector-label">el control</span></div>
+  <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">el resultado</span></div>
 
-  <!-- ============ 6 · TUS NÚMEROS ============ -->
-  <section class="panel panel-wide" data-index="7">
-    <div class="panel-head">
-      <span class="step-badge step-2">El control</span>
-      <h2 class="panel-title">Cuando ves tus números,<br><span class="hl hl-clay">sabes qué arreglar.</span></h2>
-    </div>
-
-    <div class="o-numbers">
-      <div class="o-funnel-card" data-mode="sin">
-        <div class="o-switch" role="group" aria-label="Comparar">
-          <button class="o-sw-btn" data-mode="sin" aria-pressed="true">Sin Lead Master</button>
-          <button class="o-sw-btn" data-mode="con" aria-pressed="false">Con Lead Master</button>
-        </div>
-        <div class="o-funnel">
-          <div class="o-fn" style="--w:100%"><span class="o-fn-l">Leads</span><span class="o-fn-bar"><i></i></span><b data-v="200">200</b></div>
-          <div class="o-fn" style="--w:76%"><span class="o-fn-l">Contactados</span><span class="o-fn-bar"><i></i></span><b data-v="152">152</b></div>
-          <div class="o-fn o-fn-drop" style="--w:19%"><span class="o-fn-l">Citas</span><span class="o-fn-bar"><i></i></span><b data-v="38">38</b><em class="o-drop hand">← aquí se te cae la venta</em></div>
-          <div class="o-fn" style="--w:11%"><span class="o-fn-l">Visitas</span><span class="o-fn-bar"><i></i></span><b data-v="22">22</b></div>
-          <div class="o-fn" style="--w:2.5%"><span class="o-fn-l">Ventas</span><span class="o-fn-bar"><i></i></span><b data-v="5">5</b></div>
-        </div>
-        <p class="o-fog-msg">“Creo que vamos bien…”</p>
-      </div>
-
-      <div class="o-team-card">
-        <p class="mini-label">Tu equipo, asesor por asesor</p>
-        <table class="o-team">
-          <thead><tr><th>Asesor</th><th>Leads</th><th>Contactó</th><th>Responde en</th><th>Citas</th></tr></thead>
-          <tbody>
-            <tr><td><span class="o-av o-av-s">M</span>María</td><td>52</td><td>50</td><td>4 min</td><td>14</td></tr>
-            <tr><td><span class="o-av o-av-s">C</span>Carlos</td><td>48</td><td>41</td><td>12 min</td><td>11</td></tr>
-            <tr class="o-warn"><td><span class="o-av o-av-s">A</span>Andrés</td><td>50</td><td><b>21</b> ⚠️</td><td><b>3 h</b> ⚠️</td><td>4</td></tr>
-            <tr><td><span class="o-av o-av-s">P</span>Paola</td><td>50</td><td>40</td><td>9 min</td><td>9</td></tr>
-          </tbody>
-        </table>
-        <p class="o-team-foot">Andrés no contactó a <strong>29 de sus leads</strong> y tarda 3 horas en responder. Ahora lo sabes, y lo arreglas esta semana. <span class="o-ex">(Ejemplo)</span></p>
-      </div>
-    </div>
-
-    <div class="o-why">
-      <div class="o-why-item"><span>🔎</span>Ves dónde se cae la venta</div>
-      <div class="o-why-item"><span>🧑‍💼</span>Ves qué asesor necesita ayuda</div>
-      <div class="o-why-item"><span>📣</span>Ves qué campaña sí vende</div>
-      <div class="o-why-arrow" aria-hidden="true">→</div>
-      <div class="o-why-result">
-        <div class="o-mini-bars" aria-hidden="true"><i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:55%"></i><i style="--h:72%"></i><i style="--h:100%"></i></div>
-        <strong>Arreglas eso…<br>y vendes más.</strong>
-      </div>
-    </div>
-  </section>
-
-  <div class="connector"><svg viewBox="0 0 220 60" preserveAspectRatio="none"><path d="M2 30 C 70 30, 120 30, 195 30" /><path d="M182 20 L200 30 L182 40" class="head"/></svg><span class="connector-label">el resultado</span></div>
-
-  <!-- ============ 7 · EL RESULTADO ============ -->
-  <section class="panel panel-wide" data-index="8">
+  <!-- ============ 9 · EL RESULTADO ============ -->
+  <section class="panel panel-wide" data-index="9">
     <div class="panel-head">
       <span class="step-badge step-badge-muted">El resultado</span>
-      <h2 class="panel-title">De perseguir leads…<br>a <span class="hl hl-amber">tener el control</span>.</h2>
+      <h2 class="panel-title">De perseguir a tu equipo…<br>a <span class="hl hl-amber">tener el control</span>.</h2>
     </div>
 
     <div class="summary-flow">
       <div class="flow-item flow-before">
         <p class="flow-label">Hoy</p>
         <ul>
-          <li>Todo a mano</li>
-          <li>Repartes los leads a mano</li>
-          <li>Se te olvida actualizar</li>
-          <li>No sabes a quién llamar</li>
-          <li>Reportes en Excel, cuando hay</li>
-          <li>Leads pagados que se enfrían</li>
+          <li>No sabes en qué va cada lead</li>
+          <li>Persigues a tu equipo para que llene y reporte</li>
+          <li>Marketing y ventas se echan la culpa</li>
+          <li>Todo queda en el WhatsApp de cada vendedor</li>
+          <li>El seguimiento depende de la memoria</li>
+          <li>Pagas sistemas que nadie llena</li>
         </ul>
       </div>
 
@@ -547,11 +636,11 @@
       <div class="flow-item flow-after">
         <p class="flow-label">Después</p>
         <ul>
-          <li>El <strong>CRM se llena solo</strong></li>
-          <li>Cada lead <strong>le llega a su asesor en minutos</strong></li>
-          <li>Cada lead <strong>en su etapa</strong></li>
-          <li>Te dice <strong>a quién llamar</strong> y te recuerda las citas</li>
-          <li><strong>Reportes semanales y mensuales</strong>, solos</li>
+          <li>Todo lo que se habla <strong>queda registrado solo</strong></li>
+          <li>Cada lead <strong>en su etapa</strong>, sin que nadie la mueva</li>
+          <li><strong>Números en tiempo real</strong>: ves qué campaña y qué asesor fallan</li>
+          <li>Notas, tareas y etiquetas <strong>se crean solas</strong></li>
+          <li>El asesor sabe <strong>a quién llamar hoy</strong></li>
           <li>Meta te trae <strong>mejores leads</strong></li>
         </ul>
       </div>
@@ -575,83 +664,173 @@
     </div>
   </section>
 
-  <div class="connector"><svg viewBox="0 0 220 60" preserveAspectRatio="none"><path d="M2 30 C 70 30, 120 30, 195 30" /><path d="M182 20 L200 30 L182 40" class="head"/></svg><span class="connector-label">¿arrancamos?</span></div>
+  <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">¿y qué incluye?</span></div>
 
-  <!-- ============ 8 · ARRANCAMOS ============ -->
-  <section class="panel panel-wide o-panel-close" data-index="9">
+  <!-- ============ 10 · QUÉ INCLUYE (entregables) ============ -->
+  <section class="panel panel-wide" data-index="10">
+    <div class="panel-head">
+      <span class="step-badge step-1">Entregables</span>
+      <h2 class="panel-title">¿Qué incluye<br><span class="hl hl-amber">todo esto?</span></h2>
+    </div>
+
+    <div class="o-incl-sum">
+      <span><b>5 días</b> de instalación</span>
+      <span><b>Día 5</b> ya está funcionando</span>
+      <span><b>5 reuniones</b> de consultoría</span>
+      <span><b>2 meses</b> de acompañamiento</span>
+    </div>
+
+    <div class="o-incl">
+      <article class="o-incl-card">
+        <div class="o-incl-head">
+          <span class="o-incl-n">1</span>
+          <div><h3>Te instalamos todo el sistema</h3><small>Listo en 5 días</small></div>
+        </div>
+        <ul class="o-incl-list">
+          <li><span>🗂️</span><div><b>CRM armado para tu inmobiliaria</b><small>Tus etapas, tus asesores y tus campañas.</small></div></li>
+          <li><span>🔁</span><div><b>Automatizaciones de seguimiento</b><small>Notas, tareas, etapas y recordatorios, solos.</small></div></li>
+          <li><span>🏠</span><div><b>Conexión con portales inmobiliarios</b><small>Los leads de los portales entran solos.</small></div></li>
+          <li><span>📣</span><div><b>Conexión con Meta</b><small>Tus anuncios aprenden de tus ventas reales.</small></div></li>
+          <li><span>📲</span><div><b>Reportería avanzada en tu WhatsApp</b><small>Los números te llegan solos, sin pedirlos.</small></div></li>
+        </ul>
+      </article>
+
+      <article class="o-incl-card">
+        <div class="o-incl-head">
+          <span class="o-incl-n">2</span>
+          <div><h3>Consultoría y capacitación</h3><small>5 reuniones con nuestro equipo</small></div>
+        </div>
+        <ol class="o-meet">
+          <li><span class="o-meet-n">1</span><div><b>Onboarding</b><small>Entendemos cómo vende tu inmobiliaria y sacamos todo lo necesario para instalarlo.</small></div></li>
+          <li><span class="o-meet-n">2</span><div><b>Entrega y conexiones</b><small>Conectamos todo con tu equipo comercial y le explicamos cómo funciona.</small></div></li>
+          <li><span class="o-meet-n">3</span><div><b>Marketing y gerentes</b><small>Cómo leer los números: qué campaña sirve y qué asesor necesita ayuda.</small></div></li>
+          <li><span class="o-meet-n">4·5</span><div><b>2 reuniones de seguimiento</b><small>En los 2 meses después del primer pago: revisamos tus números y ajustamos contigo.</small></div></li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">¿cómo arrancamos?</span></div>
+
+  <!-- ============ 11 · PRÓXIMOS PASOS ============ -->
+  <section class="panel panel-wide" data-index="11">
+    <div class="panel-head">
+      <span class="step-badge step-3">Próximos pasos</span>
+      <h2 class="panel-title">En 5 días está instalado.<br><span class="hl hl-olive">El día 5 ya está funcionando.</span></h2>
+      <p class="panel-lead">No hay que esperar a que todos terminen de capacitarse: el día 5 se capacita a los asesores y se lanza. Del día 5 al 15 el equipo aprende mientras ya trabaja con Lead Master.</p>
+    </div>
+
+    <div class="o-gantt" aria-hidden="true">
+      <div class="o-g-launch"><span>🚀 Día 5: se lanza</span></div>
+      <div class="o-g-bar o-g-inst">Instalación</div>
+      <div class="o-g-bar o-g-cap">Capacitación</div>
+      <div class="o-g-bar o-g-live">Lead Master trabajando<i>→</i></div>
+      <div class="o-g-axis"><span style="--d:1">Día 1</span><span style="--d:5">Día 5</span><span style="--d:10">Día 10</span><span style="--d:15">Día 15</span></div>
+    </div>
+
+    <ol class="o-steps">
+      <li><span class="o-when">Hoy</span><div><b>Confirmas y haces el primer pago</b><small>Agendamos la reunión de onboarding.</small></div></li>
+      <li><span class="o-when">Día 1</span><div><b>Reunión 1 · Onboarding</b><small>Sacamos todo lo necesario para instalarlo.</small></div></li>
+      <li><span class="o-when">Días 1 a 5</span><div><b>Instalación</b><small>CRM, automatizaciones de seguimiento, portales, Meta y reportes a tu WhatsApp.</small></div></li>
+      <li class="o-step-hot"><span class="o-when">Día 5</span><div><b>Reunión 2 · Entrega, primera capacitación y lanzamiento 🚀</b><small>Conectamos todo con tu equipo comercial, capacitamos a los asesores y ese mismo día empieza a funcionar.</small></div></li>
+      <li><span class="o-when">Días 5 a 15</span><div><b>Capacitación · Reunión 3 con marketing y gerentes</b><small>El equipo aprende mientras ya trabaja con Lead Master.</small></div></li>
+      <li><span class="o-when">Meses 1 y 2</span><div><b>Reuniones 4 y 5 · Seguimiento</b><small>Revisamos tus números y ajustamos contigo.</small></div></li>
+      <li class="o-step-pay" id="pasoMensual"><span class="o-when" data-p="paso-cuando">Mes 1</span><div><b>Mensualidad</b><small data-p="paso-texto">La mensualidad corre desde el primer mes.</small></div></li>
+    </ol>
+  </section>
+
+  <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">¿arrancamos?</span></div>
+
+  <!-- ============ 12 · ARRANCAMOS (precio editable) ============ -->
+  <section class="panel panel-wide o-panel-close" data-index="12">
     <div class="closing">
       <h3 class="closing-title">¿Arrancamos?</h3>
-      <p class="closing-text">Conectamos tus leads, lo dejamos funcionando, le enseñamos a tu equipo y te damos soporte. Tú solo te dedicas a vender.</p>
-      <div class="o-price">
+      <p class="closing-text">Te lo instalamos en 5 días, el día 5 tu equipo ya está trabajando con Lead Master y te acompañamos los primeros 2 meses. Tú solo te dedicas a vender.</p>
+
+      <div class="o-price" id="precio">
         <div class="o-price-before">
           <span class="o-price-tag">Normalmente</span>
           <p>Implementación + capacitación + soporte</p>
-          <p class="o-strike"><span>2.000 USD</span></p>
-          <small>de entrada</small>
+          <p class="o-strike"><span><b data-p="antes">2.000</b> <b data-p="moneda">USD</b></span></p>
+          <small class="o-de-entrada">de entrada</small>
         </div>
         <div class="o-price-arrow" aria-hidden="true">→</div>
         <div class="o-price-now">
-          <span class="o-price-badge">🎁 Solo en noviembre</span>
-          <p class="o-price-lead">Eliminamos los <strong>2.000 USD de entrada</strong>. Solo pagas:</p>
-          <p class="o-price-big"><b data-out="price">197</b><span class="o-price-cur">USD<small>/mes</small></span></p>
-          <p class="o-price-sub">con <b data-out="seatsIncl">5</b> asesores conectados</p>
+          <button class="o-edit-btn" type="button" id="editPrice" aria-label="Editar precio" title="Editar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg>
+          </button>
+          <span class="o-price-badge" data-p="badge">🎁 Solo en diciembre</span>
+
+          <!-- modo mensual: sin pago inicial -->
+          <div class="o-modo-mensual">
+            <p class="o-price-lead o-con-antes">Eliminamos los <strong><span data-p="antes">2.000</span> <span data-p="moneda">USD</span> de entrada</strong>. Solo pagas:</p>
+            <p class="o-price-lead o-sin-antes">Solo pagas:</p>
+            <p class="o-price-big"><b data-p="total">197</b><span class="o-price-cur"><span data-p="moneda">USD</span><small>/mes</small></span></p>
+            <p class="o-price-sub">con <b data-p="seats">5</b> asesores conectados</p>
+            <p class="o-price-then o-con-meses">Los primeros <b data-p="meses">2</b> meses no pagas: la mensualidad empieza en el <b>mes <span data-p="desde">3</span></b>.</p>
+          </div>
+
+          <!-- modo plan: un pago inicial que ya incluye meses -->
+          <div class="o-modo-plan">
+            <p class="o-price-lead"><span class="o-con-meses">Plan de <strong><span data-p="meses">6</span> meses</strong>. </span>Un solo pago:</p>
+            <p class="o-price-big"><b data-p="inicial">4.200</b><span class="o-price-cur"><span data-p="moneda">USD</span><small>un pago</small></span></p>
+            <p class="o-price-sub">Instalación + 5 reuniones<span class="o-con-meses"> + <b><span data-p="meses">6</span> meses</b> de Lead Master</span></p>
+            <p class="o-price-then o-con-mensual"><span class="o-con-meses">Desde el <b>mes <span data-p="desde">7</span></b>:</span><span class="o-sin-meses">Y desde el primer mes:</span> <b><span data-p="total">197</span> <span data-p="moneda">USD</span>/mes</b> con <span data-p="incluidos">5</span> asesores.</p>
+          </div>
+
           <div class="o-price-chips">
-            <span>+ 7 USD por cada asesor adicional</span>
+            <span>Incluye <span data-p="incluidos">5</span> asesores</span>
+            <span class="o-chip-extra">+ <span data-p="extra">7</span> <span data-p="moneda">USD</span> al mes por cada asesor adicional</span>
             <span>👔 Gerentes ilimitados</span>
           </div>
           <div class="o-seats">
             <span>¿Cuántos asesores tienes?</span>
             <div class="o-stepper">
               <button type="button" class="o-step-btn" data-seats="-1" aria-label="Un asesor menos">−</button>
-              <b data-out="seats">5</b>
+              <b data-p="seats">5</b>
               <button type="button" class="o-step-btn" data-seats="1" aria-label="Un asesor más">+</button>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div class="roadmap">
-        <div class="rm-line"></div>
-        <div class="rm-item">
-          <span class="rm-dot">🔌</span>
-          <strong>Conectamos tus leads</strong>
-          <span class="rm-sub">Meta, campañas, WhatsApp y portales</span>
-        </div>
-        <div class="rm-item">
-          <span class="rm-dot">🚀</span>
-          <strong>Funcionando en 5 días</strong>
-          <span class="rm-sub">Adaptado a cómo vende tu inmobiliaria</span>
-        </div>
-        <div class="rm-item">
-          <span class="rm-dot">🎓</span>
-          <strong>Capacitamos a tu equipo</strong>
-          <span class="rm-sub">Asesores y administración</span>
-        </div>
-        <div class="rm-item">
-          <span class="rm-dot">📊</span>
-          <strong>Reportes desde la primera semana</strong>
-          <span class="rm-sub">Semanales y mensuales</span>
-        </div>
-        <div class="rm-item">
-          <span class="rm-dot">🤝</span>
-          <strong>Te acompañamos</strong>
-          <span class="rm-sub">Revisamos números y ajustamos contigo</span>
+          <!-- editor del precio: solo se abre con el lápiz -->
+          <form class="o-edit" id="priceEditor" hidden autocomplete="off">
+            <div class="o-edit-presets o-edit-wide">
+              <span>Plantilla</span>
+              <button type="button" class="o-edit-chip" data-preset="mensual">Mensual (la de siempre)</button>
+              <button type="button" class="o-edit-chip" data-preset="plan">Plan 6 meses</button>
+            </div>
+            <label class="o-edit-wide"><span>Etiqueta</span><input name="badge" type="text" maxlength="60"></label>
+            <label><span>Pago inicial <i>(0 = sin pago inicial)</i></span><input name="inicial" type="text" inputmode="decimal"></label>
+            <label><span>Meses incluidos <i>(0 = ninguno)</i></span><input name="meses" type="text" inputmode="numeric"></label>
+            <label><span>Mensualidad <i>(0 = sin mensualidad)</i></span><input name="precio" type="text" inputmode="decimal"></label>
+            <label><span>Valor normal tachado <i>(0 = no sale)</i></span><input name="antes" type="text" inputmode="decimal"></label>
+            <label><span>Asesores incluidos</span><input name="incluidos" type="text" inputmode="numeric"></label>
+            <label><span>Por asesor adicional, al mes</span><input name="extra" type="text" inputmode="decimal"></label>
+            <label><span>Moneda</span><input name="moneda" type="text" maxlength="8"></label>
+            <p class="o-edit-hint o-edit-wide" aria-live="polite"></p>
+            <div class="o-edit-actions">
+              <button type="submit" class="o-edit-save">Guardar</button>
+              <button type="button" class="o-edit-cancel">Cancelar</button>
+            </div>
+            <div class="o-edit-more">
+              <button type="button" class="o-edit-link" data-act="copiar">Copiar enlace con este precio</button>
+            </div>
+            <p class="o-edit-msg" aria-live="polite"></p>
+          </form>
         </div>
       </div>
 
       <div class="o-faq">
-        <div class="o-faq-item"><b>¿Es un bot que reemplaza a mi equipo?</b><span>No. Tu equipo sigue hablando con el cliente. Lead Master ordena, recuerda y mide.</span></div>
-        <div class="o-faq-item"><b>¿Mi equipo lo va a tener que aprender?</b><span>No tienen que llenar nada. Y los capacitamos igual.</span></div>
+        <div class="o-faq-item"><b>¿Es un bot que reemplaza a mi equipo?</b><span>No. Tu equipo sigue hablando con el cliente. Lead Master registra, ordena, recuerda y mide.</span></div>
+        <div class="o-faq-item"><b>¿Mi equipo tiene que aprender algo nuevo?</b><span>No tienen que llenar nada. Y los capacitamos igual.</span></div>
       </div>
 
       <p class="signature hand">Lead Master</p>
     </div>
   </section>
 
-  <div class="canvas-end"></div>
 </main>
 
-<script src="/app.js?v=26"></script>
-<script src="/oferta.js?v=2"></script>
+<script src="/oferta.js?v=4"></script>
 </body>
 </html>
