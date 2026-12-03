@@ -24,20 +24,26 @@ chips de arriba o las flechas ← → del teclado para saltar de sección al pre
 7. **Recordatorios** — celular con avisos (te pidió que lo llamaras en 8 días → hoy; en un mes → ese día; faltan intentos → te avisa). Botón asesor / dueño (el dueño recibe los reportes). Cierra con «para el asesor el CRM es una carga; el trabajo manual lo hace el sistema».
 8. **Mejores leads** — el ciclo con Meta: Lead Master le devuelve quién agendó y compró, y Meta busca más personas así.
 9. **El resultado** — antes y después, testimonio y clientes.
-10. **Qué incluye** — los entregables: (1) instalamos todo el sistema en 5 días (CRM, automatizaciones de seguimiento, portales inmobiliarios, Meta, reportería avanzada al WhatsApp) y (2) consultoría y capacitación: reunión 1 onboarding, 2 entrega y conexiones con el equipo comercial, 3 marketing y gerentes, 4 y 5 seguimiento en los 2 meses después del primer pago.
-11. **Próximos pasos** — calendario de 15 días: instalación días 1 a 5, capacitación días 5 a 15 y **el día 5 se lanza** (primera capacitación de asesores y arranca). Debajo, paso a paso: hoy → día 1 → días 1 a 5 → día 5 → días 5 a 15 → meses 1 y 2 → mensualidad (este último paso cambia solo según el precio que se ponga; no muestra cifras).
-12. **Arrancamos** — precio (editable) y preguntas frecuentes.
+10. **Testimonios** — videos de clientes. Hoy: Max Sánchez (Shark Realtors, Loom). Para agregar o cambiar uno, en `index.html` cada tarjeta `.o-testi-card` tiene `data-video="…"`: se pega el enlace tal cual (Loom, YouTube, Vimeo o Google Drive) y la página arma el reproductor. Con `data-video=""` la tarjeta no sale (así está la de **Luis**, esperando su enlace). Con un solo video se ve grande con la frase al lado; con dos, lado a lado.
+11. **Qué incluye** — los entregables: (1) instalamos todo el sistema en 5 días (CRM, automatizaciones de seguimiento, portales inmobiliarios, Meta, reportería avanzada al WhatsApp) y (2) consultoría y capacitación: reunión 1 onboarding, 2 entrega y conexiones con el equipo comercial, 3 marketing y gerentes, 4 y 5 seguimiento en los 2 meses después del primer pago.
+12. **Próximos pasos** — calendario de 15 días: instalación días 1 a 5, capacitación días 5 a 15 y **el día 5 se lanza** (primera capacitación de asesores y arranca). Debajo, paso a paso: hoy → día 1 → días 1 a 5 → día 5 → días 5 a 15 → meses 1 y 2 → mensualidad (este último paso cambia solo según lo que se muestre en el precio; no muestra cifras).
+13. **Arrancamos** — precio (editable) y preguntas frecuentes.
 
-### Precio (sección 12) y cómo lo cambia el closer
-Hay dos maneras de vender:
-- **Mensual** (por defecto): normalmente **2.000 USD de entrada** (tachado); **Solo en diciembre**: **197 USD/mes con 5 asesores**, **+7 USD al mes por asesor adicional**, **gerentes ilimitados**. El − / + calcula el mensual según los asesores.
-- **Plan** (pago inicial mayor que 0): un solo pago que ya incluye N meses, p. ej. **4.200 USD que incluye 6 meses**, y la mensualidad **desde el mes 7**. En el plan no sale el − / +.
+### Precio (sección 13) y cómo lo cambia el closer
+Por defecto se ven **las dos opciones lado a lado**:
+- **Mes a mes:** normalmente 2.000 USD de entrada; **Solo en diciembre**: **197 USD/mes con 5 asesores**. El − / + calcula el mensual según los asesores.
+- **Plan 6 meses:** **4.200 USD** de una vez, que incluyen instalación, las 5 reuniones y 6 meses; **desde el mes 7, 197 USD/mes**.
+- Para las dos: +7 USD al mes por asesor adicional y gerentes ilimitados.
 
 Cómo se edita:
-- En la esquina de arriba a la derecha de la tarjeta del precio hay un **lápiz casi invisible**. Abre un formulario con dos plantillas (**Mensual (la de siempre)** y **Plan 6 meses**) y los campos: etiqueta, pago inicial, meses incluidos, mensualidad, valor tachado, asesores incluidos, costo por asesor adicional y moneda. Abajo dice en una línea qué va a ver el cliente. **Guardar** cambia el precio y el formulario desaparece: no queda ninguna marca de que se editó.
-- **Pago inicial** 0 = modo mensual. **Meses incluidos** = la mensualidad empieza en el mes siguiente (en mensual sirve para «los primeros 2 meses no pagas»). **Mensualidad** 0 = sin mensualidad (también desaparece el paso «Mensualidad» de Próximos pasos). **Valor tachado** 0 = desaparece la caja «Normalmente». Etiqueta vacía = sin sello. Costo por asesor adicional 0 = no sale ese chip.
-- Lo guardado queda **en ese navegador** (el del closer). Para mandarle al cliente un enlace con ese precio: **Copiar enlace con este precio** (el precio va dentro del enlace, después de `#o=`). Quien abre el enlace ve ese precio, aunque no haya guardado nada.
-- Los valores por defecto están en `DEFAULTS` y las plantillas en `PRESETS`, en `oferta.js` (cambiar ahí cuando cambie la oferta del mes).
+- En la esquina de arriba a la derecha de las tarjetas hay un **lápiz casi invisible**. Abre el editor:
+  - **Qué ve el cliente:** las dos opciones, solo mes a mes o solo el plan.
+  - **Mes a mes:** etiqueta, mensualidad y valor tachado (0 = no sale la caja «Normalmente»; solo se ve cuando se muestra únicamente el mes a mes).
+  - **Plan:** etiqueta (vacía = sin sello), pago inicial, meses incluidos y mensualidad después (desde el mes siguiente a los incluidos; **0 = sin mensualidad**).
+  - **Para las dos:** asesores incluidos, costo por asesor adicional (0 = no sale ese chip) y moneda.
+  - Abajo dice en una línea qué va a ver el cliente. **Guardar** cambia el precio y el editor desaparece: no queda ninguna marca de que se editó.
+- Lo guardado queda **en ese navegador** (el del closer). Para mandarle al cliente un enlace con ese precio: **Copiar enlace con este precio** (va dentro del enlace, después de `#o=`). «Volver a los valores de siempre» + Guardar regresa a lo de arriba.
+- Los valores por defecto están en `DEFAULTS` de `oferta.js` (cambiar ahí cuando cambie la oferta del mes).
 
 ### De dónde salen las frases
 Las citas entre comillas son textuales de llamadas grabadas en Fathom con prospectos y clientes

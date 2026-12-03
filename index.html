@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=26">
-<link rel="stylesheet" href="/oferta.css?v=4">
+<link rel="stylesheet" href="/oferta.css?v=5">
 <script>
 (function(){
   try{
@@ -41,9 +41,10 @@
     <button data-go="7" class="chip">Recordatorios</button>
     <button data-go="8" class="chip">Mejores leads</button>
     <button data-go="9" class="chip">El resultado</button>
-    <button data-go="10" class="chip">Qué incluye</button>
-    <button data-go="11" class="chip">Próximos pasos</button>
-    <button data-go="12" class="chip">Arrancamos</button>
+    <button data-go="10" class="chip">Testimonios</button>
+    <button data-go="11" class="chip">Qué incluye</button>
+    <button data-go="12" class="chip">Próximos pasos</button>
+    <button data-go="13" class="chip">Arrancamos</button>
   </nav>
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
     <svg class="ti-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.9A8.6 8.6 0 0 1 9.1 3.8a8.6 8.6 0 1 0 11.1 11.1Z"/></svg>
@@ -664,10 +665,41 @@
     </div>
   </section>
 
+  <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">míralo de ellos</span></div>
+
+  <!-- ============ 10 · TESTIMONIOS (videos) ============
+       Cada tarjeta toma su video de data-video: enlace de Loom, YouTube, Vimeo o
+       Google Drive tal cual se copia. Tarjeta con data-video vacío = no se muestra. -->
+  <section class="panel panel-wide" data-index="10">
+    <div class="panel-head">
+      <span class="step-badge step-2">Testimonios</span>
+      <h2 class="panel-title">No te lo decimos nosotros.<br><span class="hl hl-amber">Te lo cuentan ellos.</span></h2>
+      <p class="panel-lead">Dueños de inmobiliarias que ya trabajan con Lead Master cuentan qué cambió en su equipo.</p>
+    </div>
+
+    <div class="o-testis">
+      <article class="o-testi-card" data-video="https://www.loom.com/share/7988ee1ac27d4fcfaa5df8d6f895c5a9">
+        <div class="o-testi-video"></div>
+        <div class="o-testi-body">
+          <blockquote>Siempre me decían que debía mover mi CRM a mano, que la única forma de saber qué hacía mi equipo era revisar lead por lead. Hasta que conocí a Sergio y el proceso ya era automático.</blockquote>
+          <div class="o-testi-who"><span class="o-testi-av">MS</span><div><b>Max Sánchez</b><small>Shark Realtors · Cancún, Tulum y Playa del Carmen</small></div></div>
+        </div>
+      </article>
+
+      <!-- Luis: poner aquí el enlace de su video (y su empresa abajo) -->
+      <article class="o-testi-card" data-video="">
+        <div class="o-testi-video"></div>
+        <div class="o-testi-body">
+          <div class="o-testi-who"><span class="o-testi-av">L</span><div><b>Luis</b><small></small></div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">¿y qué incluye?</span></div>
 
-  <!-- ============ 10 · QUÉ INCLUYE (entregables) ============ -->
-  <section class="panel panel-wide" data-index="10">
+  <!-- ============ 11 · QUÉ INCLUYE (entregables) ============ -->
+  <section class="panel panel-wide" data-index="11">
     <div class="panel-head">
       <span class="step-badge step-1">Entregables</span>
       <h2 class="panel-title">¿Qué incluye<br><span class="hl hl-amber">todo esto?</span></h2>
@@ -712,8 +744,8 @@
 
   <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">¿cómo arrancamos?</span></div>
 
-  <!-- ============ 11 · PRÓXIMOS PASOS ============ -->
-  <section class="panel panel-wide" data-index="11">
+  <!-- ============ 12 · PRÓXIMOS PASOS ============ -->
+  <section class="panel panel-wide" data-index="12">
     <div class="panel-head">
       <span class="step-badge step-3">Próximos pasos</span>
       <h2 class="panel-title">En 5 días está instalado.<br><span class="hl hl-olive">El día 5 ya está funcionando.</span></h2>
@@ -741,41 +773,53 @@
 
   <div class="connector" aria-hidden="true"><svg viewBox="0 0 40 90"><path d="M20 4 V74"/><path class="head" d="M9 64 L20 82 L31 64"/></svg><span class="connector-label">¿arrancamos?</span></div>
 
-  <!-- ============ 12 · ARRANCAMOS (precio editable) ============ -->
-  <section class="panel panel-wide o-panel-close" data-index="12">
+  <!-- ============ 13 · ARRANCAMOS (precio editable) ============ -->
+  <section class="panel panel-wide o-panel-close" data-index="13">
     <div class="closing">
       <h3 class="closing-title">¿Arrancamos?</h3>
       <p class="closing-text">Te lo instalamos en 5 días, el día 5 tu equipo ya está trabajando con Lead Master y te acompañamos los primeros 2 meses. Tú solo te dedicas a vender.</p>
 
-      <div class="o-price" id="precio">
+      <div class="o-price ver-ambos" id="precio">
         <div class="o-price-before">
           <span class="o-price-tag">Normalmente</span>
           <p>Implementación + capacitación + soporte</p>
           <p class="o-strike"><span><b data-p="antes">2.000</b> <b data-p="moneda">USD</b></span></p>
-          <small class="o-de-entrada">de entrada</small>
+          <small>de entrada</small>
         </div>
         <div class="o-price-arrow" aria-hidden="true">→</div>
-        <div class="o-price-now">
+
+        <div class="o-opts-wrap">
           <button class="o-edit-btn" type="button" id="editPrice" aria-label="Editar precio" title="Editar">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg>
           </button>
-          <span class="o-price-badge" data-p="badge">🎁 Solo en diciembre</span>
+          <div class="o-opts">
+            <!-- opción 1: mes a mes -->
+            <div class="o-price-now o-opt-mensual">
+              <span class="o-price-badge" data-p="badge">🎁 Solo en diciembre</span>
+              <span class="o-opt-name">Mes a mes</span>
+              <p class="o-price-lead o-con-antes">Eliminamos los <strong><span data-p="antes">2.000</span> <span data-p="moneda">USD</span> de entrada</strong>. Solo pagas:</p>
+              <p class="o-price-lead o-sin-antes">Solo pagas:</p>
+              <p class="o-price-big"><b data-p="total">197</b><span class="o-price-cur"><span data-p="moneda">USD</span><small>/mes</small></span></p>
+              <p class="o-price-sub">con <b data-p="seats">5</b> asesores conectados</p>
+              <div class="o-seats">
+                <span>¿Cuántos asesores tienes?</span>
+                <div class="o-stepper">
+                  <button type="button" class="o-step-btn" data-seats="-1" aria-label="Un asesor menos">−</button>
+                  <b data-p="seats">5</b>
+                  <button type="button" class="o-step-btn" data-seats="1" aria-label="Un asesor más">+</button>
+                </div>
+              </div>
+            </div>
 
-          <!-- modo mensual: sin pago inicial -->
-          <div class="o-modo-mensual">
-            <p class="o-price-lead o-con-antes">Eliminamos los <strong><span data-p="antes">2.000</span> <span data-p="moneda">USD</span> de entrada</strong>. Solo pagas:</p>
-            <p class="o-price-lead o-sin-antes">Solo pagas:</p>
-            <p class="o-price-big"><b data-p="total">197</b><span class="o-price-cur"><span data-p="moneda">USD</span><small>/mes</small></span></p>
-            <p class="o-price-sub">con <b data-p="seats">5</b> asesores conectados</p>
-            <p class="o-price-then o-con-meses">Los primeros <b data-p="meses">2</b> meses no pagas: la mensualidad empieza en el <b>mes <span data-p="desde">3</span></b>.</p>
-          </div>
-
-          <!-- modo plan: un pago inicial que ya incluye meses -->
-          <div class="o-modo-plan">
-            <p class="o-price-lead"><span class="o-con-meses">Plan de <strong><span data-p="meses">6</span> meses</strong>. </span>Un solo pago:</p>
-            <p class="o-price-big"><b data-p="inicial">4.200</b><span class="o-price-cur"><span data-p="moneda">USD</span><small>un pago</small></span></p>
-            <p class="o-price-sub">Instalación + 5 reuniones<span class="o-con-meses"> + <b><span data-p="meses">6</span> meses</b> de Lead Master</span></p>
-            <p class="o-price-then o-con-mensual"><span class="o-con-meses">Desde el <b>mes <span data-p="desde">7</span></b>:</span><span class="o-sin-meses">Y desde el primer mes:</span> <b><span data-p="total">197</span> <span data-p="moneda">USD</span>/mes</b> con <span data-p="incluidos">5</span> asesores.</p>
+            <!-- opción 2: plan, un pago que ya incluye meses -->
+            <div class="o-price-now o-opt-plan">
+              <span class="o-price-badge" data-p="pbadge"></span>
+              <span class="o-opt-name" data-p="plan-nombre">Plan 6 meses</span>
+              <p class="o-price-lead">Un solo pago:</p>
+              <p class="o-price-big"><b data-p="inicial">4.200</b><span class="o-price-cur"><span data-p="moneda">USD</span><small>un pago</small></span></p>
+              <p class="o-price-sub">Instalación + 5 reuniones<span class="o-con-meses"> + <b><span data-p="meses">6</span> meses</b> de Lead Master</span></p>
+              <p class="o-price-then o-con-despues"><span class="o-con-meses">Desde el <b>mes <span data-p="desde">7</span></b>:</span><span class="o-sin-meses">Y desde el primer mes:</span> <b><span data-p="despues">197</span> <span data-p="moneda">USD</span>/mes</b> con <span data-p="incluidos">5</span> asesores.</p>
+            </div>
           </div>
 
           <div class="o-price-chips">
@@ -783,41 +827,46 @@
             <span class="o-chip-extra">+ <span data-p="extra">7</span> <span data-p="moneda">USD</span> al mes por cada asesor adicional</span>
             <span>👔 Gerentes ilimitados</span>
           </div>
-          <div class="o-seats">
-            <span>¿Cuántos asesores tienes?</span>
-            <div class="o-stepper">
-              <button type="button" class="o-step-btn" data-seats="-1" aria-label="Un asesor menos">−</button>
-              <b data-p="seats">5</b>
-              <button type="button" class="o-step-btn" data-seats="1" aria-label="Un asesor más">+</button>
-            </div>
-          </div>
+        </div>
 
-          <!-- editor del precio: solo se abre con el lápiz -->
-          <form class="o-edit" id="priceEditor" hidden autocomplete="off">
-            <div class="o-edit-presets o-edit-wide">
-              <span>Plantilla</span>
-              <button type="button" class="o-edit-chip" data-preset="mensual">Mensual (la de siempre)</button>
-              <button type="button" class="o-edit-chip" data-preset="plan">Plan 6 meses</button>
-            </div>
+        <!-- editor del precio: solo se abre con el lápiz -->
+        <form class="o-edit" id="priceEditor" hidden autocomplete="off">
+          <fieldset class="o-edit-ver">
+            <legend>Qué ve el cliente</legend>
+            <label><input type="radio" name="mostrar" value="ambos"><span>Las dos opciones</span></label>
+            <label><input type="radio" name="mostrar" value="mensual"><span>Solo mes a mes</span></label>
+            <label><input type="radio" name="mostrar" value="plan"><span>Solo el plan</span></label>
+          </fieldset>
+          <div class="o-edit-sec o-edit-sec-mensual">
+            <h4>Mes a mes</h4>
             <label class="o-edit-wide"><span>Etiqueta</span><input name="badge" type="text" maxlength="60"></label>
-            <label><span>Pago inicial <i>(0 = sin pago inicial)</i></span><input name="inicial" type="text" inputmode="decimal"></label>
-            <label><span>Meses incluidos <i>(0 = ninguno)</i></span><input name="meses" type="text" inputmode="numeric"></label>
-            <label><span>Mensualidad <i>(0 = sin mensualidad)</i></span><input name="precio" type="text" inputmode="decimal"></label>
-            <label><span>Valor normal tachado <i>(0 = no sale)</i></span><input name="antes" type="text" inputmode="decimal"></label>
+            <label><span>Mensualidad</span><input name="precio" type="text" inputmode="decimal"></label>
+            <label><span>Valor tachado <i>(0 = no sale)</i></span><input name="antes" type="text" inputmode="decimal"></label>
+          </div>
+          <div class="o-edit-sec o-edit-sec-plan">
+            <h4>Plan</h4>
+            <label class="o-edit-wide"><span>Etiqueta <i>(vacía = sin sello)</i></span><input name="pbadge" type="text" maxlength="60"></label>
+            <label><span>Pago inicial</span><input name="inicial" type="text" inputmode="decimal"></label>
+            <label><span>Meses incluidos</span><input name="meses" type="text" inputmode="numeric"></label>
+            <label class="o-edit-wide"><span>Mensualidad después <i>(0 = sin mensualidad)</i></span><input name="despues" type="text" inputmode="decimal"></label>
+          </div>
+          <div class="o-edit-sec">
+            <h4>Para las dos</h4>
             <label><span>Asesores incluidos</span><input name="incluidos" type="text" inputmode="numeric"></label>
             <label><span>Por asesor adicional, al mes</span><input name="extra" type="text" inputmode="decimal"></label>
             <label><span>Moneda</span><input name="moneda" type="text" maxlength="8"></label>
-            <p class="o-edit-hint o-edit-wide" aria-live="polite"></p>
-            <div class="o-edit-actions">
-              <button type="submit" class="o-edit-save">Guardar</button>
-              <button type="button" class="o-edit-cancel">Cancelar</button>
-            </div>
-            <div class="o-edit-more">
-              <button type="button" class="o-edit-link" data-act="copiar">Copiar enlace con este precio</button>
-            </div>
-            <p class="o-edit-msg" aria-live="polite"></p>
-          </form>
-        </div>
+          </div>
+          <p class="o-edit-hint" aria-live="polite"></p>
+          <div class="o-edit-actions">
+            <button type="submit" class="o-edit-save">Guardar</button>
+            <button type="button" class="o-edit-cancel">Cancelar</button>
+          </div>
+          <div class="o-edit-more">
+            <button type="button" class="o-edit-link" data-act="copiar">Copiar enlace con este precio</button>
+            <button type="button" class="o-edit-link" data-act="reset">Volver a los valores de siempre</button>
+          </div>
+          <p class="o-edit-msg" aria-live="polite"></p>
+        </form>
       </div>
 
       <div class="o-faq">
@@ -831,6 +880,6 @@
 
 </main>
 
-<script src="/oferta.js?v=4"></script>
+<script src="/oferta.js?v=5"></script>
 </body>
 </html>

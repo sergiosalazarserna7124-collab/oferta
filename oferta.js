@@ -169,21 +169,22 @@
      «Guardar» deja el precio en este navegador. «Copiar enlace» arma
      un enlace con ese precio dentro (#o=…) para mandárselo al cliente.
      ============================================================ */
-  /* Dos maneras de vender:
-     - Mensual: inicial 0. Paga la mensualidad (precio) desde el mes meses+1.
-     - Plan:    inicial > 0. Un pago que ya incluye `meses`; la mensualidad
-                corre desde el mes meses+1. Mensualidad 0 = no hay mensualidad. */
-  var DEFAULTS = { badge: '🎁 Solo en diciembre', antes: 2000, inicial: 0, meses: 0, precio: 197, incluidos: 5, extra: 7, moneda: 'USD' };
-  var PRESETS = {
-    mensual: DEFAULTS,
-    plan: { badge: '🎁 Plan 6 meses', antes: 0, inicial: 4200, meses: 6, precio: 197, incluidos: 5, extra: 7, moneda: 'USD' }
+  /* Dos opciones, que el closer muestra juntas o por separado (mostrar):
+     - Mes a mes: `precio` al mes (con `incluidos` asesores; `extra` por cada adicional).
+     - Plan: un pago `inicial` que ya incluye `meses`; desde el mes meses+1 paga
+       `despues` al mes (0 = sin mensualidad). */
+  var DEFAULTS = {
+    mostrar: 'ambos',
+    badge: '🎁 Solo en diciembre', antes: 2000, precio: 197,
+    pbadge: '', inicial: 4200, meses: 6, despues: 197,
+    incluidos: 5, extra: 7, moneda: 'USD'
   };
-  var CAMPOS = ['badge', 'antes', 'inicial', 'meses', 'precio', 'incluidos', 'extra', 'moneda'];
-  var KEY = 'lm-oferta-precio-v1';
+  var CAMPOS = ['badge', 'antes', 'precio', 'pbadge', 'inicial', 'meses', 'despues', 'incluidos', 'extra', 'moneda'];
+  var VER = ['ambos', 'mensual', 'plan'];
+  var KEY = 'lm-oferta-precio-v2';
   var priceBox = $('#precio');
   var editor = $('#priceEditor');
   var editBtn = $('#editPrice');
-  var priceNow = $('.o-price-now');
 
   function num(v, fallback) {
     if (typeof v === 'number') return isFinite(v) && v >= 0 ? v : fallback;
@@ -195,20 +196,25 @@
     var n = parseFloat(s);
     return isFinite(n) && n >= 0 ? n : fallback;
   }
+  function txt(v, fallback, max) { return typeof v === 'string' ? v.slice(0, max) : fallback; }
 
   function clean(o) {
     o = o || {};
-    return {
-      badge: typeof o.badge === 'string' ? o.badge.slice(0, 60) : DEFAULTS.badge,
+    var c = {
+      mostrar: VER.indexOf(o.mostrar) >= 0 ? o.mostrar : DEFAULTS.mostrar,
+      badge: txt(o.badge, DEFAULTS.badge, 60),
       antes: num(o.antes, DEFAULTS.antes),
-      // un precio guardado antes de existir el plan no trae estos dos: queda mensual
-      inicial: num(o.inicial, 0),
-      meses: Math.min(60, Math.round(num(o.meses, 0))),
       precio: num(o.precio, DEFAULTS.precio),
+      pbadge: txt(o.pbadge, DEFAULTS.pbadge, 60),
+      inicial: num(o.inicial, DEFAULTS.inicial),
+      meses: Math.min(60, Math.round(num(o.meses, DEFAULTS.meses))),
+      despues: num(o.despues, DEFAULTS.despues),
       incluidos: Math.max(1, Math.round(num(o.incluidos, DEFAULTS.incluidos))),
       extra: num(o.extra, DEFAULTS.extra),
       moneda: typeof o.moneda === 'string' && o.moneda.trim() ? o.moneda.trim().slice(0, 8) : DEFAULTS.moneda
     };
+    if (!(c.inicial > 0)) c.mostrar = 'mensual'; // sin pago inicial no hay plan que mostrar
+    return c;
   }
 
   function encode(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -249,54 +255,69 @@
     });
   }
 
-  function esPlan(o) { return o.inicial > 0; }
+  function verMensual(o) { return o.mostrar !== 'plan'; }
+  function verPlan(o) { return o.mostrar !== 'mensual'; }
+  function nombrePlan(o) { return o.meses > 0 ? 'Plan ' + o.meses + (o.meses === 1 ? ' mes' : ' meses') : 'Pago único'; }
 
   // el paso «Mensualidad» de Próximos pasos (sin cifras: el precio se ve al final)
   function pasoMensual(o) {
     var desde = o.meses + 1;
-    if (!(o.precio > 0)) return null;
-    if (esPlan(o)) {
+    var planTxt = !(o.despues > 0) ? null
+      : o.meses > 0 ? 'desde el mes ' + desde : 'desde el primer mes';
+    var mensualTxt = o.precio > 0 ? 'desde el primer mes' : null;
+    if (verMensual(o) && verPlan(o)) {
+      if (!mensualTxt && !planTxt) return null;
+      var delPlan = o.meses > 0 ? 'Con el plan de ' + o.meses + ' meses' : 'Con el pago único';
+      return {
+        cuando: planTxt && o.meses > 0 ? 'Mes 1 o ' + desde : 'Mes 1',
+        texto: (mensualTxt ? 'Si pagas mes a mes, corre ' + mensualTxt + '. ' : '') +
+          delPlan + (planTxt ? ', ' + planTxt + '.' : ', no hay mensualidad.')
+      };
+    }
+    if (verPlan(o)) {
+      if (!planTxt) return null;
       return o.meses > 0
         ? { cuando: 'Mes ' + desde, texto: 'Los primeros ' + o.meses + ' meses ya van incluidos en el plan. Desde el mes ' + desde + ' empieza la mensualidad.' }
         : { cuando: 'Mes 1', texto: 'Además del pago inicial, la mensualidad corre desde el primer mes.' };
     }
-    return o.meses > 0
-      ? { cuando: 'Mes ' + desde, texto: 'Los primeros ' + o.meses + ' meses no pagas mensualidad. Empieza en el mes ' + desde + '.' }
-      : { cuando: 'Mes 1', texto: 'La mensualidad corre desde el primer mes.' };
+    return mensualTxt ? { cuando: 'Mes 1', texto: 'La mensualidad corre desde el primer mes.' } : null;
   }
 
   // resumen en una línea para el closer, dentro del editor
   function resumen(o) {
-    var m = ' ' + o.moneda, desde = o.meses + 1;
-    var mensual = o.precio > 0
-      ? fmt.format(o.precio) + m + '/mes' + (desde > 1 ? ' desde el mes ' + desde : ' desde el primer mes')
-      : 'sin mensualidad';
-    if (esPlan(o)) {
-      return 'El cliente ve: un pago de ' + fmt.format(o.inicial) + m +
-        (o.meses > 0 ? ' que incluye ' + o.meses + (o.meses === 1 ? ' mes' : ' meses') : '') + ' y ' + mensual + '.';
-    }
-    return 'El cliente ve: ' + mensual + ', con ' + o.incluidos + ' asesores.';
+    var m = ' ' + o.moneda;
+    var mensual = 'mes a mes, ' + fmt.format(o.precio) + m + '/mes con ' + o.incluidos + ' asesores';
+    var plan = (o.meses > 0 ? 'plan de ' + o.meses + ' meses: ' : 'pago único: ') + fmt.format(o.inicial) + m + ' de una vez y ' +
+      (o.despues > 0 ? fmt.format(o.despues) + m + '/mes' + (o.meses > 0 ? ' desde el mes ' + (o.meses + 1) : ' desde el primer mes') : 'sin mensualidad');
+    if (o.mostrar === 'mensual') return 'El cliente ve solo: ' + mensual + '.';
+    if (o.mostrar === 'plan') return 'El cliente ve solo el ' + plan + '.';
+    return 'El cliente ve las dos: ' + mensual + ' · o el ' + plan + '.';
   }
 
   function renderPrice() {
     if (!priceBox) return;
-    var plan = esPlan(cfg);
-    if (plan) seats = cfg.incluidos; // en el plan no hay − / +
+    var vm = verMensual(cfg), vp = verPlan(cfg);
     setP('badge', cfg.badge);
+    setP('pbadge', cfg.pbadge);
     setP('antes', fmt.format(cfg.antes));
     setP('inicial', fmt.format(cfg.inicial));
     setP('meses', String(cfg.meses));
     setP('desde', String(cfg.meses + 1));
+    setP('despues', fmt.format(cfg.despues));
+    setP('plan-nombre', nombrePlan(cfg));
     setP('moneda', cfg.moneda);
     setP('incluidos', fmt.format(cfg.incluidos));
     setP('extra', fmt.format(cfg.extra));
     setP('seats', String(seats));
     setP('total', fmt.format(cfg.precio + Math.max(0, seats - cfg.incluidos) * cfg.extra));
     $all('[data-p="badge"]').forEach(function (el) { el.hidden = !cfg.badge.trim(); });
-    priceBox.classList.toggle('sin-antes', !(cfg.antes > 0));
-    priceBox.classList.toggle('es-plan', plan);
+    $all('[data-p="pbadge"]').forEach(function (el) { el.hidden = !cfg.pbadge.trim(); });
+    VER.forEach(function (v) { priceBox.classList.toggle('ver-' + v, cfg.mostrar === v); });
+    // la caja «Normalmente … de entrada» es del mes a mes y va sola a su lado
+    priceBox.classList.toggle('con-caja', vm && !vp && cfg.antes > 0);
+    priceBox.classList.toggle('con-antes', cfg.antes > 0);
     priceBox.classList.toggle('con-meses', cfg.meses > 0);
-    priceBox.classList.toggle('sin-mensual', !(cfg.precio > 0));
+    priceBox.classList.toggle('sin-despues', !(cfg.despues > 0));
     priceBox.classList.toggle('sin-extra', !(cfg.extra > 0));
 
     var paso = $('#pasoMensual');
@@ -318,18 +339,26 @@
   function say(t) { if (msgEl) msgEl.textContent = t || ''; }
 
   var hintEl = editor ? $('.o-edit-hint', editor) : null;
-  function updateHint() { if (hintEl) hintEl.textContent = resumen(readForm()); }
+  function updateHint() {
+    if (!editor) return;
+    var o = readForm();
+    editor.setAttribute('data-ver', o.mostrar);
+    if (hintEl) hintEl.textContent = resumen(o);
+  }
 
   function fillForm(o) {
     CAMPOS.forEach(function (k) {
       var input = editor.elements[k];
       if (input) input.value = typeof o[k] === 'number' ? fmt.format(o[k]) : o[k];
     });
+    $all('input[name="mostrar"]', editor).forEach(function (r) { r.checked = r.value === o.mostrar; });
     updateHint();
   }
   function readForm() {
     var o = {};
     CAMPOS.forEach(function (k) { o[k] = editor.elements[k].value; });
+    var r = $('input[name="mostrar"]:checked', editor);
+    o.mostrar = r ? r.value : DEFAULTS.mostrar;
     return clean(o);
   }
 
@@ -337,13 +366,13 @@
     fillForm(cfg);
     say('');
     editor.hidden = false;
-    priceNow.classList.add('is-editing');
-    editor.elements.precio.focus();
-    editor.elements.precio.select();
+    priceBox.classList.add('is-editing');
+    var first = $('input[name="mostrar"]:checked', editor);
+    if (first) first.focus();
   }
   function closeEditor() {
     editor.hidden = true;
-    priceNow.classList.remove('is-editing');
+    priceBox.classList.remove('is-editing');
     say('');
   }
 
@@ -370,18 +399,15 @@
     });
 
     editor.addEventListener('input', updateHint);
-
-    $all('.o-edit-chip', editor).forEach(function (b) {
-      b.addEventListener('click', function () {
-        fillForm(clean(PRESETS[b.getAttribute('data-preset')] || DEFAULTS));
-        say('Plantilla cargada: ajusta lo que quieras y dale Guardar.');
-      });
-    });
+    editor.addEventListener('change', updateHint);
 
     $all('.o-edit-link', editor).forEach(function (b) {
       b.addEventListener('click', function () {
         var act = b.getAttribute('data-act');
-        if (act === 'copiar') {
+        if (act === 'reset') {
+          fillForm(clean(DEFAULTS));
+          say('Listo: dale Guardar para volver a los valores de siempre.');
+        } else if (act === 'copiar') {
           var url = linkFor(readForm());
           var done = function () { say('Enlace copiado. Quien lo abra ve este precio.'); };
           if (navigator.clipboard && window.isSecureContext) {
@@ -394,6 +420,35 @@
     });
   }
   renderPrice();
+
+  /* ---------- testimonios: el enlace del video, tal cual se copia, pasa a reproductor ---------- */
+  function embedUrl(u) {
+    var m;
+    u = String(u || '').trim();
+    if ((m = /loom\.com\/(?:share|embed)\/([a-f0-9]{20,})/i.exec(u))) return 'https://www.loom.com/embed/' + m[1] + '?hide_owner=true&hide_share=true&hideEmbedTopBar=true';
+    if ((m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})/i.exec(u))) return 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0';
+    if ((m = /vimeo\.com\/(?:video\/)?(\d+)/i.exec(u))) return 'https://player.vimeo.com/video/' + m[1];
+    if ((m = /drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]{20,})/i.exec(u))) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
+    return null;
+  }
+  var testiBox = $('.o-testis');
+  if (testiBox) {
+    var conVideo = 0;
+    $all('.o-testi-card', testiBox).forEach(function (card) {
+      var src = embedUrl(card.getAttribute('data-video'));
+      if (!src) { card.hidden = true; return; }
+      conVideo++;
+      var f = document.createElement('iframe');
+      var quien = $('b', card);
+      f.src = src;
+      f.loading = 'lazy';
+      f.title = 'Testimonio de ' + (quien ? quien.textContent : 'un cliente');
+      f.allow = 'fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      $('.o-testi-video', card).appendChild(f);
+    });
+    testiBox.classList.toggle('uno', conVideo === 1);
+  }
 
   /* ---------- secciones que entran en pantalla: arrancan sus animaciones ---------- */
   function onEnter(panel) {
