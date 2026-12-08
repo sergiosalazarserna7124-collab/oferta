@@ -49,7 +49,7 @@
   });
 
   /* ---------- arrastrar con el mouse para subir y bajar (en el celular ya lo hace el dedo) ---------- */
-  var NO_DRAG = 'button, a, input, textarea, select, label, .o-edit';
+  var NO_DRAG = 'button, a, input, textarea, select, label, iframe, .o-edit, .o-demo';
   var drag = null, glide = null;
 
   function stopGlide() { if (glide) { cancelAnimationFrame(glide); glide = null; } }
@@ -119,18 +119,6 @@
   window.addEventListener('resize', onScroll);
   onScroll();
 
-  /* ---------- dolor 1: contador "sin saber en qué van" ---------- */
-  var crmCounter = $('[data-counter="crm"]');
-  var crmTimer = null;
-  function startCrmCounter() {
-    if (!crmCounter || crmTimer || reduce) return;
-    var n = 12;
-    crmTimer = setInterval(function () {
-      n = n >= 48 ? 12 : n + 1;
-      crmCounter.textContent = n;
-    }, 650);
-  }
-
   /* ---------- números: cuentan desde cero al entrar ---------- */
   function countUp(panel) {
     $all('[data-count]', panel).forEach(function (el) {
@@ -145,24 +133,6 @@
     });
   }
 
-  /* ---------- asesor / dueño ---------- */
-  var role = $('.o-role');
-  var day = $('.o-day');
-  if (role && day) {
-    $all('.o-role-btn', role).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var v = btn.getAttribute('data-role');
-        role.setAttribute('data-role', v);
-        day.setAttribute('data-view', v);
-        $all('.o-role-btn', role).forEach(function (b) {
-          var on = b === btn;
-          b.classList.toggle('is-on', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-      });
-    });
-  }
-
   /* ============================================================
      PRECIO EDITABLE
      El lápiz casi invisible (esquina del precio) abre un editor.
@@ -172,16 +142,20 @@
   /* Dos opciones, que el closer muestra juntas o por separado (mostrar):
      - Mes a mes: `precio` al mes (con `incluidos` asesores; `extra` por cada adicional).
      - Plan: un pago `inicial` que ya incluye `meses`; desde el mes meses+1 paga
-       `despues` al mes (0 = sin mensualidad). */
+       `despues` al mes (0 = sin mensualidad). `pantes` es el valor tachado del
+       plan (solo sale si es mayor que el pago inicial).
+     Diciembre 2026 (Sergio): solo el plan, 4.200 tachado → 3.600 por 3 meses y
+     luego 197 al mes. */
   var DEFAULTS = {
-    mostrar: 'ambos',
+    mostrar: 'plan',
     badge: '🎁 Solo en diciembre', antes: 2000, precio: 197,
-    pbadge: '', inicial: 4200, meses: 6, despues: 197,
+    pbadge: '', pantes: 4200, inicial: 3600, meses: 3, despues: 197,
     incluidos: 5, extra: 7, moneda: 'USD'
   };
-  var CAMPOS = ['badge', 'antes', 'precio', 'pbadge', 'inicial', 'meses', 'despues', 'incluidos', 'extra', 'moneda'];
+  var CAMPOS = ['badge', 'antes', 'precio', 'pbadge', 'pantes', 'inicial', 'meses', 'despues', 'incluidos', 'extra', 'moneda'];
   var VER = ['ambos', 'mensual', 'plan'];
-  var KEY = 'lm-oferta-precio-v2';
+  // v3: con el precio de diciembre; lo guardado con la v2 (otro precio) ya no se usa
+  var KEY = 'lm-oferta-precio-v3';
   var priceBox = $('#precio');
   var editor = $('#priceEditor');
   var editBtn = $('#editPrice');
@@ -206,6 +180,8 @@
       antes: num(o.antes, DEFAULTS.antes),
       precio: num(o.precio, DEFAULTS.precio),
       pbadge: txt(o.pbadge, DEFAULTS.pbadge, 60),
+      // un enlace viejo (#o=…) no trae valor tachado: sin él, no sale
+      pantes: o.pantes === undefined ? 0 : num(o.pantes, 0),
       inicial: num(o.inicial, DEFAULTS.inicial),
       meses: Math.min(60, Math.round(num(o.meses, DEFAULTS.meses))),
       despues: num(o.despues, DEFAULTS.despues),
@@ -256,38 +232,16 @@
   }
 
   function verMensual(o) { return o.mostrar !== 'plan'; }
+  function conTachado(o) { return o.pantes > o.inicial; }
   function verPlan(o) { return o.mostrar !== 'mensual'; }
   function nombrePlan(o) { return o.meses > 0 ? 'Plan ' + o.meses + (o.meses === 1 ? ' mes' : ' meses') : 'Pago único'; }
-
-  // el paso «Mensualidad» de Próximos pasos (sin cifras: el precio se ve al final)
-  function pasoMensual(o) {
-    var desde = o.meses + 1;
-    var planTxt = !(o.despues > 0) ? null
-      : o.meses > 0 ? 'desde el mes ' + desde : 'desde el primer mes';
-    var mensualTxt = o.precio > 0 ? 'desde el primer mes' : null;
-    if (verMensual(o) && verPlan(o)) {
-      if (!mensualTxt && !planTxt) return null;
-      var delPlan = o.meses > 0 ? 'Con el plan de ' + o.meses + ' meses' : 'Con el pago único';
-      return {
-        cuando: planTxt && o.meses > 0 ? 'Mes 1 o ' + desde : 'Mes 1',
-        texto: (mensualTxt ? 'Si pagas mes a mes, corre ' + mensualTxt + '. ' : '') +
-          delPlan + (planTxt ? ', ' + planTxt + '.' : ', no hay mensualidad.')
-      };
-    }
-    if (verPlan(o)) {
-      if (!planTxt) return null;
-      return o.meses > 0
-        ? { cuando: 'Mes ' + desde, texto: 'Los primeros ' + o.meses + ' meses ya van incluidos en el plan. Desde el mes ' + desde + ' empieza la mensualidad.' }
-        : { cuando: 'Mes 1', texto: 'Además del pago inicial, la mensualidad corre desde el primer mes.' };
-    }
-    return mensualTxt ? { cuando: 'Mes 1', texto: 'La mensualidad corre desde el primer mes.' } : null;
-  }
 
   // resumen en una línea para el closer, dentro del editor
   function resumen(o) {
     var m = ' ' + o.moneda;
     var mensual = 'mes a mes, ' + fmt.format(o.precio) + m + '/mes con ' + o.incluidos + ' asesores';
-    var plan = (o.meses > 0 ? 'plan de ' + o.meses + ' meses: ' : 'pago único: ') + fmt.format(o.inicial) + m + ' de una vez y ' +
+    var plan = (o.meses > 0 ? 'plan de ' + o.meses + ' meses: ' : 'pago único: ') +
+      (conTachado(o) ? fmt.format(o.pantes) + m + ' tachados → ' : '') + fmt.format(o.inicial) + m + ' de una vez y ' +
       (o.despues > 0 ? fmt.format(o.despues) + m + '/mes' + (o.meses > 0 ? ' desde el mes ' + (o.meses + 1) : ' desde el primer mes') : 'sin mensualidad');
     if (o.mostrar === 'mensual') return 'El cliente ve solo: ' + mensual + '.';
     if (o.mostrar === 'plan') return 'El cliente ve solo el ' + plan + '.';
@@ -300,6 +254,7 @@
     setP('badge', cfg.badge);
     setP('pbadge', cfg.pbadge);
     setP('antes', fmt.format(cfg.antes));
+    setP('pantes', fmt.format(cfg.pantes));
     setP('inicial', fmt.format(cfg.inicial));
     setP('meses', String(cfg.meses));
     setP('desde', String(cfg.meses + 1));
@@ -317,15 +272,9 @@
     priceBox.classList.toggle('con-caja', vm && !vp && cfg.antes > 0);
     priceBox.classList.toggle('con-antes', cfg.antes > 0);
     priceBox.classList.toggle('con-meses', cfg.meses > 0);
+    priceBox.classList.toggle('con-pantes', conTachado(cfg));
     priceBox.classList.toggle('sin-despues', !(cfg.despues > 0));
     priceBox.classList.toggle('sin-extra', !(cfg.extra > 0));
-
-    var paso = $('#pasoMensual');
-    if (paso) {
-      var p = pasoMensual(cfg);
-      paso.hidden = !p;
-      if (p) { setP('paso-cuando', p.cuando); setP('paso-texto', p.texto); }
-    }
   }
 
   $all('.o-step-btn').forEach(function (b) {
@@ -450,9 +399,29 @@
     testiBox.classList.toggle('uno', conVideo === 1);
   }
 
+  /* ---------- demo en vivo: el panel de verdad, al dar clic ----------
+     No se carga al abrir la oferta (es el panel completo). Ojo: si en ese navegador
+     hay una sesión del panel abierta (un closer), la demo puede reemplazarla (es la
+     misma cookie) y después hay que volver a entrar a la cuenta. */
+  var DEMO_URL = 'https://login.leadmaster.com.co/demo';
+  var demo = $('#demo');
+  if (demo) {
+    var startBtn = $('.o-demo-start', demo);
+    startBtn.addEventListener('click', function () {
+      var screen = $('.o-demo-screen', demo);
+      var f = document.createElement('iframe');
+      f.src = DEMO_URL;
+      f.title = 'Demo de Lead Master';
+      f.allow = 'clipboard-write; fullscreen';
+      f.addEventListener('load', function () { demo.classList.add('is-loaded'); });
+      screen.appendChild(f);
+      demo.classList.add('is-on');
+      f.focus();
+    });
+  }
+
   /* ---------- secciones que entran en pantalla: arrancan sus animaciones ---------- */
   function onEnter(panel) {
-    if (panel.querySelector('[data-counter="crm"]')) startCrmCounter();
     if (panel.querySelector('[data-count]')) countUp(panel);
   }
 
