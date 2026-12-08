@@ -1165,3 +1165,69 @@ html.o-v.is-grabbing, html.o-v.is-grabbing *{cursor:grabbing !important;user-sel
 @media (prefers-reduced-motion: reduce){
   .o-chat .c1,.o-chat .c2,.o-chat .c3,.o-chat .c4,.o-chat .c5,.o-chat .c6,.o-tl-item,.o-tl-ok{opacity:1;}
 }
+
+/* ---------------- 4 · Demo en vivo (el panel de verdad en un iframe) ---------------- */
+.o-demo{
+  margin-top:clamp(18px,2.4vw,28px);border-radius:var(--r-md);overflow:hidden;
+  background:#0B1217;border:1px solid var(--line);box-shadow:var(--shadow-md);
+}
+.o-demo-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--cream-2);border-bottom:1px solid var(--line);}
+.o-demo-bar > i{width:11px;height:11px;border-radius:50%;background:var(--line);}
+.o-demo-bar > i:nth-child(1){background:#E7826A;}
+.o-demo-bar > i:nth-child(2){background:#EFC15E;}
+.o-demo-bar > i:nth-child(3){background:#9DB872;}
+.o-demo-url{
+  flex:1;min-width:0;margin-left:8px;padding:5px 12px;border-radius:999px;
+  font-size:12.5px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.o-demo-full{flex:none;font-size:13px;font-weight:700;color:var(--clay-dark);text-decoration:none;white-space:nowrap;}
+.o-demo-full:hover{text-decoration:underline;text-underline-offset:3px;}
+.o-demo-screen{position:relative;height:clamp(480px,76vh,820px);}
+.o-demo-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;filter:saturate(.9) brightness(.55);transition:filter .3s;}
+.o-demo-start{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  width:100%;border:0;padding:0;cursor:pointer;font:inherit;color:#FFF3E2;
+  background:radial-gradient(circle at 50% 50%,rgba(11,18,23,.25),rgba(11,18,23,.65));
+}
+.o-demo-start b{font-size:clamp(22px,2.2vw,30px);font-weight:800;letter-spacing:-.02em;}
+.o-demo-start small{font-size:14px;color:rgba(255,243,226,.78);}
+.o-demo-play{
+  position:relative;width:84px;height:84px;border-radius:50%;background:var(--amber);
+  box-shadow:0 0 0 10px rgba(239,162,44,.22);transition:transform .2s, box-shadow .2s;
+}
+.o-demo-play::after{
+  content:"";position:absolute;left:34px;top:27px;
+  border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #2B211A;
+}
+.o-demo-start:hover .o-demo-play,.o-demo-start:focus-visible .o-demo-play{transform:scale(1.07);box-shadow:0 0 0 14px rgba(239,162,44,.28);}
+.o-demo-start:hover ~ .o-demo-poster,.o-demo-screen:hover .o-demo-poster{filter:saturate(1) brightness(.62);}
+.o-demo-start:focus-visible{outline:3px solid var(--amber);outline-offset:-3px;}
+.o-demo-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0B1217;opacity:0;transition:opacity .3s;}
+.o-demo.is-on .o-demo-start{display:none;}
+.o-demo.is-on .o-demo-poster{filter:brightness(.35) blur(2px);}
+.o-demo.is-on .o-demo-screen::after{
+  content:"Abriendo la demo…";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:16px;font-weight:600;color:rgba(255,243,226,.85);
+}
+.o-demo.is-loaded .o-demo-screen::after{content:none;}
+.o-demo.is-loaded iframe{opacity:1;}
+.o-demo-foot{margin:10px 0 0;font-size:13.5px;color:var(--muted);text-align:center;}
+.o-demo-foot a{color:var(--clay-dark);font-weight:600;}
+
+/* precio del plan: el valor de antes, tachado, encima del de hoy */
+.o-price-was{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 0;}
+.o-price-was-tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,243,226,.5);}
+.o-price-was .o-strike{margin-top:0 !important;font-size:clamp(22px,2vw,28px) !important;}
+.o-sin-pantes{display:none;}
+.o-price:not(.con-pantes) .o-con-pantes{display:none;}
+.o-price:not(.con-pantes) .o-sin-pantes{display:inline;}
+
+@media (max-width:640px){
+  .o-demo-screen{height:72vh;}
+  .o-demo-url{display:none;}
+  .o-demo-bar{justify-content:space-between;}
+  .o-demo-full{margin-left:auto;}
+  .o-demo-play{width:68px;height:68px;}
+  .o-demo-play::after{left:27px;top:21px;border-width:13px 0 13px 20px;}
+}
